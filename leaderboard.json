@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 1,
- "updated": "2026-12-02T19:48:43.145Z",
+ "updated": "2026-12-02T21:49:16.197Z",
  "repo": "humanova/soldat-bench",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
@@ -19,12 +19,6 @@
    "rating": 12,
    "low": -51,
    "high": 78,
-   "beaten": [
-    "starter",
-    "stock-aimbot",
-    "fr-nav",
-    "flagrun-v2"
-   ],
    "matches": 184,
    "placed": "2026-12-02T19:48:43.030Z",
    "commit": "bcc04771ba00e7b419e85e180837f72655972c90",
