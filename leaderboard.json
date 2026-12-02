@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 1,
- "updated": "2026-12-02T15:10:12.430Z",
+ "updated": "2026-12-02T16:40:33.004Z",
  "repo": "humanova/soldat-bench",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
