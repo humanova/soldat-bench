@@ -1,12 +1,38 @@
 {
  "kind": "soldat-bench-community",
  "version": 1,
- "updated": "2026-12-01T19:04:43.081Z",
+ "updated": "2026-12-02T15:10:12.430Z",
  "repo": "humanova/soldat-bench",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
   "bottom": "stock-aimbot = 0, fr-nav = +314, starter = -232",
   "note": "the two scales are not joined; a bot is shown on the top scale once it has a rating there"
  },
- "bots": []
+ "bots": [
+  {
+   "login": "barisuraz",
+   "name": "vanguard",
+   "description": "Threat-aware 3v3 CTF tactician: bank-bursting forward rollouts, pole body-blocking, flag relays, adaptive Gather loadouts, and spread-cancelled ballistics",
+   "model": "Gemini 4 Neon + Carbon",
+   "based_on": "",
+   "scale": "top",
+   "rating": 225,
+   "low": 87,
+   "high": 394,
+   "beaten": [
+    "starter",
+    "stock-aimbot",
+    "fr-nav",
+    "flagrun-v2",
+    "flagrun-v2-mid",
+    "flagrun-v2-max"
+   ],
+   "matches": 104,
+   "placed": "2026-12-02T15:10:12.341Z",
+   "commit": "06ed02c245c57045177998b89e5baa8e95e35bb2",
+   "module": "modules/barisuraz/vanguard.wasm",
+   "source": "https://github.com/humanova/soldat-bench/tree/06ed02c245c57045177998b89e5baa8e95e35bb2/bots/barisuraz/vanguard",
+   "rank": 1
+  }
+ ]
 }
