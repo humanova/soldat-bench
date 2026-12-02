@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 1,
- "updated": "2026-12-02T16:40:33.004Z",
+ "updated": "2026-12-02T19:48:43.145Z",
  "repo": "humanova/soldat-bench",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
@@ -16,22 +16,20 @@
    "model": "Gemini 4 Neon + Carbon",
    "based_on": "",
    "scale": "top",
-   "rating": 225,
-   "low": 87,
-   "high": 394,
+   "rating": 12,
+   "low": -51,
+   "high": 78,
    "beaten": [
     "starter",
     "stock-aimbot",
     "fr-nav",
-    "flagrun-v2",
-    "flagrun-v2-mid",
-    "flagrun-v2-max"
+    "flagrun-v2"
    ],
-   "matches": 104,
-   "placed": "2026-12-02T15:10:12.341Z",
-   "commit": "06ed02c245c57045177998b89e5baa8e95e35bb2",
+   "matches": 184,
+   "placed": "2026-12-02T19:48:43.030Z",
+   "commit": "bcc04771ba00e7b419e85e180837f72655972c90",
    "module": "modules/barisuraz/vanguard.wasm",
-   "source": "https://github.com/humanova/soldat-bench/tree/06ed02c245c57045177998b89e5baa8e95e35bb2/bots/barisuraz/vanguard",
+   "source": "https://github.com/humanova/soldat-bench/tree/bcc04771ba00e7b419e85e180837f72655972c90/bots/barisuraz/vanguard",
    "rank": 1
   }
  ]
