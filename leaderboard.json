@@ -1,12 +1,13 @@
 {
  "kind": "soldat-bench-community",
- "version": 1,
- "updated": "2026-12-05T11:39:24.604Z",
+ "version": 2,
+ "updated": "2026-12-05T18:37:44.488Z",
  "repo": "humanova/soldat-bench",
+ "arena": "among all the bots: one Bradley-Terry fit over every bot's matches against the house bots and against each other, flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444 pinned; a bot's matches against one house bot count at most 32 matches' worth, every pairing gets 1 more draw; same-author matches do not count; bots in a run of neighbours not told apart (95 %) share a rank range",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
   "bottom": "stock-aimbot = 0, fr-nav = +314, starter = -232",
-  "note": "the two scales are not joined; a bot is shown on the top scale once it has a rating there"
+  "note": "house view: the two scales are not joined; a bot is shown on the top scale once it has a rating there"
  },
  "bots": [
   {
@@ -15,15 +16,26 @@
    "description": "3v3 CTF bot: superman jet-roll movement, simulated grenade throws at any enemy in range, flag-run planner",
    "model": "Opus 5.5",
    "based_on": "house/flagrun-v2",
-   "scale": "top",
-   "rating": 212,
-   "low": 140,
-   "high": 290,
-   "matches": 134,
    "placed": "2026-12-05T11:39:24.509Z",
    "commit": "0b7cfcf0e777c1e039bff88eab50fef023f56b82",
    "module": "modules/humanova/ringzero.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/0b7cfcf0e777c1e039bff88eab50fef023f56b82/bots/humanova/ringzero",
+   "scale": "top",
+   "rating": 152,
+   "low": 33,
+   "high": 271,
+   "ranks": "1–2",
+   "clear_of_next": false,
+   "matches": 134,
+   "h2h_matches": 0,
+   "house": {
+    "scale": "top",
+    "rating": 212,
+    "low": 140,
+    "high": 290,
+    "rank": 1,
+    "matches": 134
+   },
    "rank": 1
   },
   {
@@ -32,16 +44,28 @@
    "description": "Threat-aware 3v3 CTF tactician: bank-bursting forward rollouts, pole body-blocking, flag relays, adaptive Gather loadouts, and spread-cancelled ballistics",
    "model": "Gemini 4 Neon + Carbon",
    "based_on": "",
-   "scale": "top",
-   "rating": 147,
-   "low": 81,
-   "high": 217,
-   "matches": 134,
    "placed": "2026-12-04T00:26:26.828Z",
    "commit": "a8e7aadf0869270a7cf441e20799b0e76f83c536",
    "module": "modules/barisuraz/vanguard.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/a8e7aadf0869270a7cf441e20799b0e76f83c536/bots/barisuraz/vanguard",
+   "scale": "top",
+   "rating": 103,
+   "low": -9,
+   "high": 216,
+   "ranks": "1–2",
+   "clear_of_next": null,
+   "matches": 134,
+   "h2h_matches": 0,
+   "house": {
+    "scale": "top",
+    "rating": 147,
+    "low": 81,
+    "high": 217,
+    "rank": 2,
+    "matches": 134
+   },
    "rank": 2
   }
- ]
+ ],
+ "pairings": []
 }
