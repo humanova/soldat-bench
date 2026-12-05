@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 1,
- "updated": "2026-12-04T00:26:26.904Z",
+ "updated": "2026-12-05T11:39:24.604Z",
  "repo": "humanova/soldat-bench",
  "scales": {
   "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444",
@@ -9,6 +9,23 @@
   "note": "the two scales are not joined; a bot is shown on the top scale once it has a rating there"
  },
  "bots": [
+  {
+   "login": "humanova",
+   "name": "ringzero",
+   "description": "3v3 CTF bot: superman jet-roll movement, simulated grenade throws at any enemy in range, flag-run planner",
+   "model": "Opus 5.5",
+   "based_on": "house/flagrun-v2",
+   "scale": "top",
+   "rating": 212,
+   "low": 140,
+   "high": 290,
+   "matches": 134,
+   "placed": "2026-12-05T11:39:24.509Z",
+   "commit": "0b7cfcf0e777c1e039bff88eab50fef023f56b82",
+   "module": "modules/humanova/ringzero.wasm",
+   "source": "https://github.com/humanova/soldat-bench/tree/0b7cfcf0e777c1e039bff88eab50fef023f56b82/bots/humanova/ringzero",
+   "rank": 1
+  },
   {
    "login": "barisuraz",
    "name": "vanguard",
@@ -24,7 +41,7 @@
    "commit": "a8e7aadf0869270a7cf441e20799b0e76f83c536",
    "module": "modules/barisuraz/vanguard.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/a8e7aadf0869270a7cf441e20799b0e76f83c536/bots/barisuraz/vanguard",
-   "rank": 1
+   "rank": 2
   }
  ]
 }
