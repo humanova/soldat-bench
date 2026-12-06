@@ -1,0 +1,937 @@
+{
+ "kind": "placement",
+ "version": 1,
+ "file": "hyperion.wasm",
+ "hash": "5787d9d89a6e4fae20f85aa4d65c40b5381dd2c91b73e610f65c1ec09c217015",
+ "date": "2026-12-06T15:51:38.566Z",
+ "rule": {
+  "kind": "adaptive",
+  "drawn_from": "b796194f4fad39732b47aae935c9c2259a6803f0:bots/barisuraz/hyperion",
+  "maps": [
+   "ctf_Guardian",
+   "ctf_Rotten",
+   "ctf_Spark",
+   "ctf_Blade",
+   "ctf_Campeche",
+   "ctf_newLava",
+   "ctf_Mint",
+   "ctf_Division",
+   "ctf_Arabic",
+   "ctf_Ash",
+   "ctf_Triumph",
+   "ctf_Dropdown",
+   "ctf_redshep",
+   "ctf_Flash",
+   "ctf_Tv",
+   "ctf_B2b",
+   "ctf_oldLava",
+   "ctf_Catch",
+   "ctf_Death",
+   "ctf_Voland",
+   "ctf_Omen",
+   "ctf_Nuubia",
+   "ctf_Crucifix",
+   "ctf_Hormone"
+  ],
+  "round_pairs": 4,
+  "budget": 64,
+  "stop_within": 50,
+  "minutes": 10,
+  "sides": "both, per pair",
+  "choice": "first flagrun-v2, then the two anchors either side of the estimate in turn, the one with fewer matches first (the scales routed as one, 600 apart); then one pair against each anchor not played",
+  "field": "with --field: the other community bots, not its author's, at most 6 (the board's number 1, two just above and two just below its house rating, one drawn, then the nearest), 96 matches split evenly, at most 48 against one; head-to-heads in the ledger",
+  "surprises": "a check pair lost to an anchor over 400 below the estimate, or won against one over 400 above it"
+ },
+ "anchors": {
+  "starter": {
+   "w": 2,
+   "d": 0,
+   "l": 0,
+   "caps": 20,
+   "opp_caps": 0,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_newLava",
+     "seed": 787573,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 4216,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 16.1
+    },
+    {
+     "map": "ctf_newLava",
+     "seed": 787573,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 4521,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 17.2
+    }
+   ],
+   "check": true
+  },
+  "stock-aimbot": {
+   "w": 2,
+   "d": 0,
+   "l": 0,
+   "caps": 20,
+   "opp_caps": 0,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_Ash",
+     "seed": 743934,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 8990,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 32.7
+    },
+    {
+     "map": "ctf_Ash",
+     "seed": 743934,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 13106,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 42.3
+    }
+   ],
+   "check": true
+  },
+  "fr-nav": {
+   "w": 2,
+   "d": 0,
+   "l": 0,
+   "caps": 20,
+   "opp_caps": 0,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_redshep",
+     "seed": 675854,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 3411,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 14.8
+    },
+    {
+     "map": "ctf_redshep",
+     "seed": 675854,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 4913,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 20
+    }
+   ],
+   "check": true
+  },
+  "flagrun-v2": {
+   "w": 8,
+   "d": 0,
+   "l": 0,
+   "caps": 53,
+   "opp_caps": 13,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_oldLava",
+     "seed": 540983,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 1,
+     "ticks": 22219,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 72.8
+    },
+    {
+     "map": "ctf_oldLava",
+     "seed": 540983,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 3,
+     "ticks": 31443,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 100.5
+    },
+    {
+     "map": "ctf_Tv",
+     "seed": 66358,
+     "side": "alpha",
+     "caps": 6,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 138.8
+    },
+    {
+     "map": "ctf_Tv",
+     "seed": 66358,
+     "side": "bravo",
+     "caps": 1,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 139.8
+    },
+    {
+     "map": "ctf_Division",
+     "seed": 278284,
+     "side": "alpha",
+     "caps": 9,
+     "opp_caps": 5,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 142.2
+    },
+    {
+     "map": "ctf_Crucifix",
+     "seed": 186586,
+     "side": "alpha",
+     "caps": 2,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 91.4
+    },
+    {
+     "map": "ctf_Division",
+     "seed": 278284,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 4,
+     "ticks": 35626,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 130.8
+    },
+    {
+     "map": "ctf_Crucifix",
+     "seed": 186586,
+     "side": "bravo",
+     "caps": 5,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 95.1
+    }
+   ]
+  },
+  "flagrun-v2-mid": {
+   "w": 6,
+   "d": 0,
+   "l": 2,
+   "caps": 63,
+   "opp_caps": 39,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_Ash",
+     "seed": 741600,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 4,
+     "ticks": 18913,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 82.8
+    },
+    {
+     "map": "ctf_Nuubia",
+     "seed": 250173,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 3,
+     "ticks": 20106,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 90.7
+    },
+    {
+     "map": "ctf_Ash",
+     "seed": 741600,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 5,
+     "ticks": 23388,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 104.4
+    },
+    {
+     "map": "ctf_Nuubia",
+     "seed": 250173,
+     "side": "alpha",
+     "caps": 8,
+     "opp_caps": 10,
+     "ticks": 27816,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 125
+    },
+    {
+     "map": "ctf_Mint",
+     "seed": 671920,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 4,
+     "ticks": 30204,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 123.8
+    },
+    {
+     "map": "ctf_Hormone",
+     "seed": 214691,
+     "side": "alpha",
+     "caps": 6,
+     "opp_caps": 2,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 153.5
+    },
+    {
+     "map": "ctf_Hormone",
+     "seed": 214691,
+     "side": "bravo",
+     "caps": 4,
+     "opp_caps": 7,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 146.5
+    },
+    {
+     "map": "ctf_Mint",
+     "seed": 671920,
+     "side": "bravo",
+     "caps": 5,
+     "opp_caps": 4,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 131
+    }
+   ]
+  },
+  "flagrun-v2-max": {
+   "w": 32,
+   "d": 6,
+   "l": 10,
+   "caps": 313,
+   "opp_caps": 209,
+   "overruns": 0,
+   "traps": 0,
+   "matches": [
+    {
+     "map": "ctf_oldLava",
+     "seed": 418162,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 7,
+     "ticks": 22976,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 127.3
+    },
+    {
+     "map": "ctf_oldLava",
+     "seed": 418162,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 7,
+     "ticks": 27108,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 149.8
+    },
+    {
+     "map": "ctf_Campeche",
+     "seed": 26028,
+     "side": "bravo",
+     "caps": 3,
+     "opp_caps": 1,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 170.4
+    },
+    {
+     "map": "ctf_Campeche",
+     "seed": 26028,
+     "side": "alpha",
+     "caps": 2,
+     "opp_caps": 2,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 174.8
+    },
+    {
+     "map": "ctf_redshep",
+     "seed": 324807,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 5,
+     "ticks": 18677,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 95.5
+    },
+    {
+     "map": "ctf_Blade",
+     "seed": 7298,
+     "side": "alpha",
+     "caps": 0,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 168.5
+    },
+    {
+     "map": "ctf_redshep",
+     "seed": 324807,
+     "side": "alpha",
+     "caps": 7,
+     "opp_caps": 10,
+     "ticks": 26948,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 135.7
+    },
+    {
+     "map": "ctf_Blade",
+     "seed": 7298,
+     "side": "bravo",
+     "caps": 3,
+     "opp_caps": 1,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 174.9
+    },
+    {
+     "map": "ctf_Mint",
+     "seed": 905553,
+     "side": "bravo",
+     "caps": 8,
+     "opp_caps": 10,
+     "ticks": 24597,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 154.2
+    },
+    {
+     "map": "ctf_Death",
+     "seed": 352239,
+     "side": "bravo",
+     "caps": 9,
+     "opp_caps": 3,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 198.8
+    },
+    {
+     "map": "ctf_Death",
+     "seed": 352239,
+     "side": "alpha",
+     "caps": 8,
+     "opp_caps": 1,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 204.7
+    },
+    {
+     "map": "ctf_Mint",
+     "seed": 905553,
+     "side": "alpha",
+     "caps": 9,
+     "opp_caps": 6,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 211
+    },
+    {
+     "map": "ctf_Omen",
+     "seed": 796948,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 5,
+     "ticks": 19652,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 113
+    },
+    {
+     "map": "ctf_Omen",
+     "seed": 796948,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 6,
+     "ticks": 28431,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 160.5
+    },
+    {
+     "map": "ctf_Hormone",
+     "seed": 703240,
+     "side": "alpha",
+     "caps": 4,
+     "opp_caps": 6,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 175.9
+    },
+    {
+     "map": "ctf_Hormone",
+     "seed": 703240,
+     "side": "bravo",
+     "caps": 6,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 175.4
+    },
+    {
+     "map": "ctf_Nuubia",
+     "seed": 953601,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 4,
+     "ticks": 18467,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 120.7
+    },
+    {
+     "map": "ctf_Nuubia",
+     "seed": 953601,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 9,
+     "ticks": 22048,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 144.4
+    },
+    {
+     "map": "ctf_Flash",
+     "seed": 182120,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 5,
+     "ticks": 15249,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 86.5
+    },
+    {
+     "map": "ctf_Division",
+     "seed": 144042,
+     "side": "alpha",
+     "caps": 5,
+     "opp_caps": 4,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 240.5
+    },
+    {
+     "map": "ctf_Division",
+     "seed": 144042,
+     "side": "bravo",
+     "caps": 5,
+     "opp_caps": 3,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 241.5
+    },
+    {
+     "map": "ctf_Flash",
+     "seed": 182120,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 3,
+     "ticks": 19350,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 106.1
+    },
+    {
+     "map": "ctf_Voland",
+     "seed": 201562,
+     "side": "alpha",
+     "caps": 1,
+     "opp_caps": 2,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 137.3
+    },
+    {
+     "map": "ctf_Voland",
+     "seed": 201562,
+     "side": "bravo",
+     "caps": 3,
+     "opp_caps": 2,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 128
+    },
+    {
+     "map": "ctf_Rotten",
+     "seed": 960134,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 4,
+     "ticks": 17390,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 102.6
+    },
+    {
+     "map": "ctf_Rotten",
+     "seed": 960134,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 5,
+     "ticks": 22463,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 132.7
+    },
+    {
+     "map": "ctf_Crucifix",
+     "seed": 564235,
+     "side": "alpha",
+     "caps": 2,
+     "opp_caps": 1,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 173.2
+    },
+    {
+     "map": "ctf_Crucifix",
+     "seed": 564235,
+     "side": "bravo",
+     "caps": 2,
+     "opp_caps": 3,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 179.7
+    },
+    {
+     "map": "ctf_Ash",
+     "seed": 210281,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 6,
+     "ticks": 24312,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 150.7
+    },
+    {
+     "map": "ctf_Ash",
+     "seed": 210281,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 8,
+     "ticks": 30583,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 186.2
+    },
+    {
+     "map": "ctf_Tv",
+     "seed": 838340,
+     "side": "bravo",
+     "caps": 0,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 168.8
+    },
+    {
+     "map": "ctf_Tv",
+     "seed": 838340,
+     "side": "alpha",
+     "caps": 1,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 185.3
+    },
+    {
+     "map": "ctf_newLava",
+     "seed": 716886,
+     "side": "bravo",
+     "caps": 6,
+     "opp_caps": 10,
+     "ticks": 20131,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 130.9
+    },
+    {
+     "map": "ctf_Guardian",
+     "seed": 209011,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 2,
+     "ticks": 23598,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 135.9
+    },
+    {
+     "map": "ctf_Guardian",
+     "seed": 209011,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 7,
+     "ticks": 27255,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 152
+    },
+    {
+     "map": "ctf_newLava",
+     "seed": 716886,
+     "side": "alpha",
+     "caps": 9,
+     "opp_caps": 10,
+     "ticks": 23310,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 153.4
+    },
+    {
+     "map": "ctf_Triumph",
+     "seed": 965822,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 7,
+     "ticks": 14049,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 81.8
+    },
+    {
+     "map": "ctf_Triumph",
+     "seed": 965822,
+     "side": "alpha",
+     "caps": 6,
+     "opp_caps": 10,
+     "ticks": 21395,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 109
+    },
+    {
+     "map": "ctf_Dropdown",
+     "seed": 677681,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 8,
+     "ticks": 34889,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 175.7
+    },
+    {
+     "map": "ctf_Dropdown",
+     "seed": 677681,
+     "side": "bravo",
+     "caps": 5,
+     "opp_caps": 4,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 177.5
+    },
+    {
+     "map": "ctf_Spark",
+     "seed": 101731,
+     "side": "bravo",
+     "caps": 6,
+     "opp_caps": 10,
+     "ticks": 32217,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 171.5
+    },
+    {
+     "map": "ctf_Spark",
+     "seed": 101731,
+     "side": "alpha",
+     "caps": 7,
+     "opp_caps": 8,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 194.6
+    },
+    {
+     "map": "ctf_Catch",
+     "seed": 923373,
+     "side": "alpha",
+     "caps": 0,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 212.1
+    },
+    {
+     "map": "ctf_Catch",
+     "seed": 923373,
+     "side": "bravo",
+     "caps": 0,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 214.3
+    },
+    {
+     "map": "ctf_B2b",
+     "seed": 695402,
+     "side": "alpha",
+     "caps": 10,
+     "opp_caps": 0,
+     "ticks": 9374,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 59.1
+    },
+    {
+     "map": "ctf_Arabic",
+     "seed": 926779,
+     "side": "bravo",
+     "caps": 10,
+     "opp_caps": 2,
+     "ticks": 25500,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 137.5
+    },
+    {
+     "map": "ctf_Arabic",
+     "seed": 926779,
+     "side": "alpha",
+     "caps": 6,
+     "opp_caps": 2,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 181.1
+    },
+    {
+     "map": "ctf_B2b",
+     "seed": 695402,
+     "side": "bravo",
+     "caps": 0,
+     "opp_caps": 0,
+     "ticks": 36000,
+     "overruns": 0,
+     "traps": 0,
+     "wall_s": 145.2
+    }
+   ]
+  }
+ },
+ "ratings": {
+  "bottom": {
+   "scale": "bottom",
+   "zero": "stock-aimbot = 0 (starter -232, fr-nav +314; 324 matches)",
+   "matches": 6,
+   "rating": null,
+   "low": 296,
+   "high": 1500,
+   "above": 296,
+   "note": "above every anchor of this scale: at least 296"
+  },
+  "top": {
+   "scale": "top",
+   "zero": "flagrun-v2-max = 0 (flagrun-v2-mid -171, flagrun-v2 -444; 1,152 matches)",
+   "matches": 64,
+   "rating": 159,
+   "low": 61,
+   "high": 267
+  }
+ },
+ "scales": {
+  "top": "flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444 (notes/limit.md, 1,152 matches)",
+  "bottom": "stock-aimbot = 0, fr-nav = +314, starter = -232 (notes/limit.md, 324 matches)",
+  "gap": "the two scales are not joined: flagrun-v2 swept fr-nav 36-0-0, so their distance is unmeasured; a rating on one scale is not comparable with one on the other"
+ },
+ "gap": null,
+ "surprises": [],
+ "field": {
+  "draw": "b796194f4fad39732b47aae935c9c2259a6803f0:bots/barisuraz/hyperion:field",
+  "pairs_each": 24,
+  "opponents": [
+   {
+    "bot": "humanova/ringzero",
+    "hash": "b17d9ca8b892cbd0a6dfc94ca971c1a834ca3bd10d3167d3ea03f904b0c6d661",
+    "w": 17,
+    "d": 7,
+    "l": 24,
+    "caps": 253,
+    "opp_caps": 260,
+    "errors": 0
+   }
+  ]
+ },
+ "matches": 70,
+ "wall_s": 4861,
+ "meta": {
+  "commit": "b796194f4fad39732b47aae935c9c2259a6803f0",
+  "description": "Bit-exact fast physics receding-horizon CTF bot fused with distilled Gather pro neural priors and 3-track ensemble ballistics.",
+  "model": "Gemini 4 Carbon + Neon",
+  "based_on": "bots/barisuraz/vanguard, bots/barisuraz/spectre"
+ }
+}
