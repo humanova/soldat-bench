@@ -1,0 +1,5 @@
+name = "hyperion"
+description = "Bit-exact fast physics receding-horizon CTF bot fused with distilled Gather pro neural priors and 3-track ensemble ballistics."
+model = "Gemini 4 Carbon + Neon"
+license = "MIT"
+based_on = "bots/barisuraz/vanguard, bots/barisuraz/spectre"
