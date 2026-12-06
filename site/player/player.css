@@ -83,11 +83,26 @@ canvas#game { cursor: default !important; }
 .menu button.dead { color: var(--dim); }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
 .menu .hint { padding: 2px 12px 4px; color: var(--muted); font-size: 11px; }
+/* the volume: a slider that opens beside the speaker on hover or focus (volume.js) */
+.vol { display: flex; align-items: center; flex: none; }
+.vol input { -webkit-appearance: none; appearance: none; width: 0; height: 30px; margin: 0; padding: 0; background: none;
+  opacity: 0; cursor: pointer; outline: none; transition: width .18s ease, margin .18s ease, opacity .18s ease; }
+.vol:hover input, .vol:focus-within input, .vol input:active { width: 72px; margin: 0 8px 0 2px; opacity: 1; }
+.vol input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--green) calc(var(--v, 0) * 100%), var(--deep) 0); }
+.vol input::-moz-range-track { height: 4px; background: var(--deep); }
+.vol input::-moz-range-progress { height: 4px; background: var(--green); }
+.vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 14px; margin-top: -5px; border: 0; border-radius: 0;
+  background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+.vol input::-moz-range-thumb { width: 4px; height: 14px; border: 0; border-radius: 0; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+.vol input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--green); }
+.vol input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--green); }
+/* no hover on a touch screen: the slider stays open (the device's own buttons are there too) */
+@media (hover: none) { .vol input { width: 56px; margin: 0 6px 0 0; opacity: 1; } }
 @media (max-width: 560px) {
   .rp-time { display: none; }
   .rp-line { margin: 0 4px; }
   .cam > .seg { max-width: 90px; padding: 0 8px; }
 }
-@media (max-width: 400px) { .rp-speed, #fs { display: none; } }
+@media (max-width: 400px) { .rp-speed, #fs, .vol input { display: none; } }
 /* &bar=0: the page around the player has the controls (web/workshop/) */
 body.nobar .replaybar { display: none; }

@@ -39,7 +39,7 @@
 //                                    'seek' {tick}       (demo ticks; held there if paused)
 //                                    'step' {n}          n ticks on (or back, n < 0), paused
 //                                    'speed' {speed}     'camera' {camera: auto|wide|map|<slot>}
-//                                    'sound' {on}
+//                                    'sound' {on, volume} (volume: the slider's place, 0-1; volume.js)
 //                                    'view' {on}         report the camera, below (needs &view=1)
 //                              and reports {type: 'flagrun-at', at, playing, speed, score, clock,
 //                              length, seeking} ten times a second and after each command; the
@@ -62,6 +62,7 @@
 //
 // The page around it (embed.js) may call window.flagrunPlayer.{play,pause,release,state}().
 import { gameBase } from './config.js';
+import { volumeControl, gain } from './volume.js';
 
 const q = new URLSearchParams(location.search);
 if (q.get('clock') === 'timer') {
@@ -279,8 +280,7 @@ async function start() {
     const rest = takeFeed();
     if (rest.length || feed.done) game.demoMore(rest, feed.done);
   }
-  game.setMuted(!opt.sound);
-  renderSound();
+  applySound(sound.state, false);
   setStatus('Loading the clip...');
   tick();
 }
@@ -678,16 +678,15 @@ bar.speed.addEventListener('click', () => {
   if (ready) applySpeed(); else renderBar();
 });
 
-function renderSound() {
-  $('sound').querySelector('use').setAttribute('href', opt.sound ? '#i-sound' : '#i-mute');
-  $('sound').setAttribute('aria-label', opt.sound ? 'Mute (M)' : 'Sound on (M)');
+// the speaker and its slider (volume.js): off to start (&sound=1: on), low when first turned on
+function applySound({ on, volume }, resume = true) {
+  if (!game) return;
+  game.setVolume?.(gain(volume));
+  game.setMuted(!on);
+  if (resume) game.resumeSound();
 }
-function toggleSound() {
-  opt.sound = !opt.sound;
-  if (game) { game.setMuted(!opt.sound); game.resumeSound(); }
-  renderSound();
-}
-$('sound').addEventListener('click', toggleSound);
+const sound = volumeControl($('sound'), $('vol'), applySound, { on: opt.sound, key: ' (M)' });
+const toggleSound = sound.toggle;
 
 const fs = $('fs');
 if (!document.fullscreenEnabled) fs.hidden = true;
@@ -746,7 +745,7 @@ window.addEventListener('pagehide', release);
       case 'step': if (ready) { pause(); seek(at + (Math.round(+m.n) || 0)); } break;
       case 'speed': if (+m.speed > 0) { opt.speed = Math.min(16, Math.max(0.05, +m.speed)); if (ready) applySpeed(); } break;
       case 'camera': if (m.camera != null) setCamera(m.camera); break;
-      case 'sound': if (!!m.on !== opt.sound) toggleSound(); break;
+      case 'sound': sound.set(!!m.on, m.volume ?? sound.state.volume); break;
       case 'view':
         view.on = !!m.on && view.capture;
         view.last = '';

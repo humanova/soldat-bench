@@ -29,9 +29,11 @@
 //   {type: 'arena-tick', tick, data}               (&think=1) inspect() of the tick shown
 //   {type: 'arena-ended', winner: 'alpha'|'bravo'|'draw', score: [a, b]}   when the picture ends
 //   {type: 'arena-error', message}
-// and takes from it {type: 'arena-cmd', cmd: 'play' | 'pause' | 'sound' | 'plans', on} and
+// and takes from it {type: 'arena-cmd', cmd: 'play' | 'pause' | 'sound' | 'plans', on} ('sound' also
+// takes volume, the slider's place, 0-1) and
 // {type: 'arena-cmd', cmd: 'seek', tick} (a match tick).
 import { drawPlans, pathFrom, readMeter, readPlans, fetchGz } from './thinking.js';
+import { volumeControl } from '../player/volume.js';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -71,7 +73,7 @@ async function pickMap(seed) {
   return maps[(Math.imul(seed, 2654435761) >>> 0) % maps.length];
 }
 
-let rec = null, recUrl = null, stats = null, worker = null, frame = null, ready = false, queue = [], result = null, ended = false, live = false, sound = false;
+let rec = null, recUrl = null, stats = null, worker = null, frame = null, ready = false, queue = [], result = null, ended = false, live = false;
 let plansOn = q.get('plans') === '1';
 let view = null;                 // the player's camera, from its 'flagrun-view'
 const compute = { from: 1, alpha: null, bravo: null, n: 0 }; // live: every tick's compute, as made
@@ -275,19 +277,14 @@ window.addEventListener('message', (e) => {
     }
   } else if (e.source === window.parent && d.type === 'arena-cmd') {
     if (d.cmd === 'play' || d.cmd === 'pause') cmd(d.cmd);
-    else if (d.cmd === 'sound') setSound(!!d.on);
+    else if (d.cmd === 'sound') speaker.set(!!d.on, d.volume ?? speaker.state.volume);
     else if (d.cmd === 'plans') { plansOn = !!d.on; shown = 0; }
     else if (d.cmd === 'seek' && Number.isFinite(+d.tick)) cmd('seek', { tick: Math.max(0, (+d.tick | 0) - 1) });
   }
 });
 
-function setSound(on) {
-  sound = on;
-  cmd('sound', { on });
-  const b = $('sound');
-  if (b) { b.textContent = on ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(on)); }
-}
-$('sound').onclick = () => setSound(!sound);
+// the speaker and its slider (../player/volume.js), passed on to the player
+const speaker = volumeControl($('sound'), $('vol'), ({ on, volume }) => cmd('sound', { on, volume }));
 $('full').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen?.().catch(() => {});

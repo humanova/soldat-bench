@@ -22,14 +22,39 @@
     border: 1px solid rgba(255, 255, 255, .25); border-radius: 4px; padding: 7px 9px; cursor: pointer; }
   #tools button:hover { background: rgba(0, 0, 0, .8); }
   @media (hover: none) { #tools { opacity: 1; } }
+  /* the speaker, and the volume's slider opening beside it on hover or focus (../player/volume.js) */
+  #tools .vol { display: flex; align-items: center; background: rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .25); border-radius: 4px; }
+  #tools .vol:hover { background: rgba(0, 0, 0, .8); }
+  #tools .vol button { display: grid; place-items: center; padding: 5px 7px; background: none; border: 0; }
+  #tools .vol svg { display: block; width: 16px; height: 16px; }
+  #tools .vol input { -webkit-appearance: none; appearance: none; width: 0; height: 26px; margin: 0; padding: 0; background: none;
+    opacity: 0; cursor: pointer; outline: none; transition: width .18s ease, margin .18s ease, opacity .18s ease; }
+  #tools .vol:hover input, #tools .vol:focus-within input, #tools .vol input:active { width: 76px; margin: 0 10px 0 0; opacity: 1; }
+  #tools .vol input::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+    background: linear-gradient(to right, #eef0f2 calc(var(--v, 0) * 100%), rgba(255, 255, 255, .25) 0); }
+  #tools .vol input::-moz-range-track { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
+  #tools .vol input::-moz-range-progress { height: 3px; border-radius: 2px; background: #eef0f2; }
+  #tools .vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; }
+  #tools .vol input::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #fff; }
+  #tools .vol input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+  #tools .vol input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+  @media (hover: none) { #tools .vol input { width: 60px; margin: 0 10px 0 0; opacity: 1; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound-low" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="m13 7.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
 <div id="screen"></div>
 <canvas id="plans" aria-hidden="true"></canvas>
 <div id="note">Loading the match...</div>
 <div id="tools" hidden>
-  <button id="sound" type="button" aria-pressed="false">Sound off</button>
+  <div class="vol">
+    <button id="sound" type="button" aria-label="Sound on"><svg><use href="#i-mute"/></svg></button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+  </div>
   <button id="full" type="button">Fullscreen</button>
 </div>
 <script type="module" src="embed.js"></script>

@@ -14,6 +14,7 @@
   <symbol id="i-eye" viewBox="0 0 20 20"><path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></symbol>
   <symbol id="i-full" viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound-low" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-mute" viewBox="0 0 20 20"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="m13 7.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 </svg>
 <div class="view">
@@ -39,7 +40,10 @@
     <button id="cam" type="button" class="seg" aria-haspopup="menu" aria-expanded="false" title="Camera (C)"><svg width="15" height="15"><use href="#i-eye"/></svg><span>Auto</span></button>
     <div id="menu" class="menu" role="menu" hidden></div>
   </div>
-  <button id="sound" type="button" class="icon-btn" aria-label="Sound on (M)"><svg><use href="#i-mute"/></svg></button>
+  <div class="vol">
+    <button id="sound" type="button" class="icon-btn" aria-label="Sound on (M)"><svg><use href="#i-mute"/></svg></button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+  </div>
   <button id="fs" type="button" class="icon-btn" aria-label="Full screen (F)"><svg><use href="#i-full"/></svg></button>
 </div>
 <script type="module" src="player.js"></script>
