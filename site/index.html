@@ -335,7 +335,7 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
         <span class="tag" id="capTag"></span>
         <span class="why" id="capWhy"></span>
         <span class="acts">
-          <button class="btn small" id="plansBtn" aria-pressed="false" title="Draw each soldier's plan for the next second over the picture">Plans</button>
+          <button class="btn small" id="plansBtn" hidden aria-pressed="false" title="Draw each soldier's plan for the next second over the picture">Plans</button>
           <button class="btn small" id="nextBtn">Next match ›</button>
           <button class="btn small" id="linkBtn">Copy link</button>
           <a class="btn small only-wide" id="viewBtn" href="viewer.html">Open in viewer ↗</a>
@@ -524,7 +524,8 @@ function setMode(mo) {
   clearTimeout(countT); $('#count').classList.remove('run');
 }
 /* the match's frame: one at a time (each is a whole game) */
-function unmount() { if (frame) { frame.remove(); frame = null; } }
+/* the Plans button only for a match whose bots draw plans (the match says so: 'arena-plans') */
+function unmount() { if (frame) { frame.remove(); frame = null; } $('#plansBtn').hidden = true; }
 function mount(m) {
   unmount();
   $('#clock').textContent = ''; $('#errNext').hidden = true;
@@ -546,6 +547,7 @@ window.addEventListener('message', (e) => {
   if (d.type === 'arena-ready') { optedIn = true; setMode('playing'); if (document.hidden || !seen) tell('pause'); }
   else if (d.type === 'arena-at' && mode === 'playing') $('#clock').textContent = d.clock || '';
   else if (d.type === 'arena-meter') showMeter(d);
+  else if (d.type === 'arena-plans') $('#plansBtn').hidden = false;
   else if (d.type === 'arena-ended') { if (stage?.rec) endMatch(stage.rec.winner, stage.rec.score); else endMatch(d.winner, d.score || []); }
   else if (d.type === 'arena-error') {
     unmount(); setMode('error');

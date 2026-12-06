@@ -20,6 +20,7 @@
 // It posts:
 //   {type: 'ready', info}            the players, weapons, button names, the clock, the sides
 //   {type: 'demo', bytes, done} {type: 'events', events} {type: 'stats', ...}   as worker.js
+//   {type: 'plans'}                  once, when a bot first sends a plan with a path (lib.plan)
 //   {type: 'progress', ticks, compute: {from, to, alpha: {used, bank, over}, bravo}}
 //                                    after each slice: the ticks made and their compute
 //   {type: 'overrun', side, tick, kind, call, message}   as they happen ('fuel' or 'trap')
@@ -36,6 +37,7 @@ let match = null, rec = null, opts = null;
 let watch = { at: 0, playing: true };
 let made = 0, busyMs = 0, wallStart = 0, lastPost = 0, parked = false, over = false, running = false;
 let pending = [], pendingEvents = [], posted = 0, computeFrom = 1, overrunsSent = { alpha: 0, bravo: 0 };
+let planned = false; // a soldier's plan with a path has come (from either side)
 let wantTick = 0; // an inspect asked past what is made: play to it
 const waiting = []; // inspects to answer once made
 
@@ -75,6 +77,8 @@ function flush(force) {
     const b = match.bots[s];
     if (!b) continue;
     while (overrunsSent[s] < b.overruns.length) postMessage({ type: 'overrun', side: s, ...b.overruns[overrunsSent[s]++] });
+    // the first plan with a path (lib.plan): the page offers the plans only for a match that has them
+    if (!planned && b.plans?.size && [...b.plans.values()].some((p) => p.path)) { planned = true; postMessage({ type: 'plans' }); }
   }
   const now = performance.now();
   if (!force && now - lastPost < POST_MS) return;

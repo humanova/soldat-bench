@@ -228,7 +228,7 @@ footer a:hover { color: var(--text); }
     <div class="think-head">
       <h2 id="think-h">What they're thinking<span class="tick" id="tTick"></span></h2>
       <span class="grow"></span>
-      <button class="btn small" type="button" id="plansBtn" aria-pressed="true" title="Draw each soldier's plan for the next second over the picture">Plans</button>
+      <button class="btn small" type="button" id="plansBtn" hidden aria-pressed="true" title="Draw each soldier's plan for the next second over the picture">Plans</button>
     </div>
     <div class="meters">
       <div class="meter a" id="mA"></div>
@@ -291,6 +291,7 @@ function watch() {
   // the game's own resolution (up to 2 device pixels a CSS pixel): the viewer's picture is large
   u.search = new URLSearchParams({ ...m, seed: String(m.seed), controls: '1', pixels: '0', think: '1', plans: plansOn ? '1' : '0' });
   if (frame) frame.remove();
+  $('plansBtn').hidden = true; // until the match says it has plans ('arena-plans')
   frame = document.createElement('iframe');
   frame.title = `${m.alpha} vs ${m.bravo} on ${label(m.map)}`;
   frame.allow = 'autoplay; fullscreen';
@@ -311,6 +312,7 @@ window.addEventListener('message', (e) => {
   else if (d.type === 'arena-ended') $('score').textContent = d.winner === 'draw' ? `A draw, ${d.score.join(' : ')}` : `${d.winner === 'alpha' ? $('fa').textContent : $('fb').textContent} wins ${Math.max(...d.score)} : ${Math.min(...d.score)}`;
   else if (d.type === 'arena-error') { frame.remove(); frame = null; $('msg').hidden = false; $('msg').textContent = 'This match could not be played: ' + (d.message || ''); }
   else if (d.type === 'arena-info') { T.info = d; showMeters(); }
+  else if (d.type === 'arena-plans') $('plansBtn').hidden = false;
   else if (d.type === 'arena-compute') keepCompute(d);
   else if (d.type === 'arena-meter') { T.tick = d.tick; T.meter = d; showMeters(); placeNow(); }
   else if (d.type === 'arena-tick') showCards(d.tick, d.data);

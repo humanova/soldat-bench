@@ -28,6 +28,9 @@
 //                                                  compute as it is made (arrays, from tick `from`)
 //   {type: 'arena-tick', tick, data}               (&think=1) inspect() of the tick shown
 //   {type: 'arena-ended', winner: 'alpha'|'bravo'|'draw', score: [a, b]}   when the picture ends
+//   {type: 'arena-plans'}                          once, if the match has plans to draw: live, when a
+//                                                  bot first sends one (lib.plan); a record, from its
+//                                                  plans file. Without it the page offers no plans.
 //   {type: 'arena-error', message}
 // and takes from it {type: 'arena-cmd', cmd: 'play' | 'pause' | 'sound' | 'plans', on} ('sound' also
 // takes volume, the slider's place, 0-1) and
@@ -103,6 +106,12 @@ async function begin() {
     u.searchParams.set('loop', '0');
     // the compute bars' numbers (small); the plans only once they are drawn
     fetchGz(recUrl('meter.gz')).then((b) => { meterRec = readMeter(b); }).catch(() => {});
+    // whether it has plans, from the plans file's size: one with none is under 100 bytes (a soldier's
+    // path a few ticks apart for a whole match is a hundred KB or more); not told: offered
+    fetch(recUrl('plans.gz'), { method: 'HEAD' }).then((r) => {
+      const n = Number(r.headers.get('content-length'));
+      if (r.ok && !(n > 0 && n < 1024)) toParent({ type: 'arena-plans' });
+    }).catch(() => {});
     info = { clock: { increment: 40e6, bank: 2400e6 }, sides: { alpha: { name: alpha.label, module: !BUILTIN.has(q.get('alpha')) }, bravo: { name: bravo.label, module: !BUILTIN.has(q.get('bravo')) } } };
     toParent({ type: 'arena-info', ...info });
   }
@@ -139,6 +148,7 @@ async function begin() {
       toParent({ type: 'arena-info', ...info });
     } else if (d.type === 'progress' && d.compute) keepCompute(d.compute);
     else if (d.type === 'inspect') answer(d);
+    else if (d.type === 'plans') toParent({ type: 'arena-plans' });
     else if (d.type === 'result' && d.line) { result = d.line; toPlayer({ type: 'flagrun-end', ticks: d.line.ticks }); }
     else if (d.type === 'error') fail('The match could not be played: ' + d.message);
   };
