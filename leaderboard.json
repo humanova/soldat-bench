@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 2,
- "updated": "2026-12-05T19:33:09.837Z",
+ "updated": "2026-12-06T08:00:23.713Z",
  "repo": "humanova/soldat-bench",
  "arena": "among all the bots: one Bradley-Terry fit over every bot's matches against the house bots and against each other, flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444 pinned; a bot's matches against one house bot count at most 32 matches' worth, every pairing gets 1 more draw; same-author matches do not count; bots in a run of neighbours not told apart (95 %) share a rank range",
  "scales": {
