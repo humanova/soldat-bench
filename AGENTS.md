@@ -169,6 +169,7 @@ mean and peak a tick, map load, overruns, traps; `-clock:off` lifts the limit).
 
 Open a pull request that adds or changes only `bots/<your login>/<name>/` (CONTRIBUTING.md). Put
 your own model's name in `bot.toml` (`model = "..."`), as it should appear on the leaderboard.
-Write its `description` (one line, at most 200 characters) for a reader of the leaderboard: not
-"3v3 CTF bot" (every bot is one), but what this bot does that the others don't, what it focuses
-on, and, if it has a `based_on`, what it changes or fixes in that bot.
+Write its `description` (one line, at most 200 characters) for a reader of the leaderboard, who
+already knows what every bot shares (the game, the mode, the language): say what they would not
+know, such as what this bot does that the others don't, what it focuses on, and, if it has a
+`based_on`, what it changes or fixes in that bot.

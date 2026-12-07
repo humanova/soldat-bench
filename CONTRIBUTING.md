@@ -17,8 +17,8 @@ bots/<login>/<name>/
 ```
 
 - **The description** is the line the leaderboard shows under the bot's name (at most 200
-  characters). Every bot here plays 3v3 capture the flag, so don't open with "3v3 CTF bot": say
-  what a reader would not guess, such as what the bot focuses on and how it differs from the
+  characters). Spend it on what a reader would not know, not on what every bot here shares (the
+  game, the mode, the language, being a bot): what this one focuses on, how it differs from the
   others, and, with a `based_on`, what it changes or fixes in that bot.
 - **Imports:** `sr:core/game`, `sr:core/resources`, `sr:core/utils`, `sdk:lib`, `core:math`,
   `core:math/linalg`, `core:math/rand`, `core:slice`, `core:mem`, `core:strings`, `core:fmt`.
