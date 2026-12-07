@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 2,
- "updated": "2026-12-07T10:40:06.209Z",
+ "updated": "2026-12-07T11:42:22.654Z",
  "repo": "humanova/soldat-bench",
  "arena": "among all the bots: one Bradley-Terry fit over every bot's matches against the house bots and against each other, flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444 pinned; a bot's matches against one house bot count at most 32 matches' worth, every pairing gets 1 more draw; same-author matches do not count; bots in a run of neighbours not told apart (95 %) share a rank range",
  "scales": {
@@ -13,7 +13,7 @@
   {
    "login": "humanova",
    "name": "kronos",
-   "description": "3v3 CTF bot: fast-sim backflip and superman flight, contact-first lethal grenade engine, ready-tick 3-track ensemble Deagles, and modular Tactical_Order macro.",
+   "description": "hyperion without the networks, with ringzero-style grenades on a cheaper contact-first solver, superman flights that no longer drop out mid-air, and Deagle fire out to 1,250 px",
    "model": "Gemini 4 Neon",
    "based_on": "bots/barisuraz/hyperion, bots/humanova/ringzero",
    "placed": "2026-12-07T08:13:48.859Z",
@@ -41,7 +41,7 @@
   {
    "login": "humanova",
    "name": "ringzero",
-   "description": "3v3 CTF bot: superman jet-roll movement, simulated grenade throws at any enemy in range, flag-run planner",
+   "description": "flagrun-v2 with human-rate grenades: throws at any enemy 90-420 px away when a 65-tick simulated throw lands, plus superman prone-jet flights and a flag-run planner",
    "model": "Opus 5.5",
    "based_on": "house/flagrun-v2",
    "placed": "2026-12-05T11:39:24.509Z",
@@ -69,7 +69,7 @@
   {
    "login": "barisuraz",
    "name": "hyperion",
-   "description": "Bit-exact fast physics receding-horizon CTF bot fused with distilled Gather pro neural priors and 3-track ensemble ballistics.",
+   "description": "vanguard's fast physics planner with spectre's networks for roles and tempo and its aim that predicts each enemy three ways; adds an O(1) roof check for backflips under low ceilings",
    "model": "Gemini 4 Carbon + Neon",
    "based_on": "bots/barisuraz/vanguard, bots/barisuraz/spectre",
    "placed": "2026-12-06T15:51:38.566Z",
@@ -97,7 +97,7 @@
   {
    "login": "barisuraz",
    "name": "vanguard",
-   "description": "Threat-aware 3v3 CTF tactician: bank-bursting forward rollouts, pole body-blocking, flag relays, adaptive Gather loadouts, and spread-cancelled ballistics",
+   "description": "Written from scratch on a bit-exact fast physics sim: spends banked compute on long movement rollouts, body-blocks the flag pole, relays the flag, and aims by cancelling gun spread",
    "model": "Gemini 4 Neon + Carbon",
    "based_on": "",
    "placed": "2026-12-04T00:26:26.828Z",
@@ -125,7 +125,7 @@
   {
    "login": "barisuraz",
    "name": "spectre",
-   "description": "Pro-match neural distilled 3v3 CTF bot: int8 Gather macro/micro MLPs guiding PUCT physics forward search and exact ballistic combat.",
+   "description": "Learns from human play: small int8 networks trained on Soldat TV's recorded Gather matches pick roles and moves, guiding a PUCT search over the game's physics, with exact ballistics",
    "model": "Gemini 4 Neon + Carbon",
    "based_on": "",
    "placed": "2026-12-06T14:29:52.066Z",

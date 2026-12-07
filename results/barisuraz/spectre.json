@@ -930,7 +930,7 @@
  "wall_s": 5321,
  "meta": {
   "commit": "73d380156212197b976b88b38bec090fc31135f4",
-  "description": "Pro-match neural distilled 3v3 CTF bot: int8 Gather macro/micro MLPs guiding PUCT physics forward search and exact ballistic combat.",
+  "description": "Learns from human play: small int8 networks trained on Soldat TV's recorded Gather matches pick roles and moves, guiding a PUCT search over the game's physics, with exact ballistics",
   "model": "Gemini 4 Neon + Carbon",
   "based_on": ""
  }
