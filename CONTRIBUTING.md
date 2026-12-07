@@ -16,6 +16,10 @@ bots/<login>/<name>/
   bot/*.odin      one Odin package, `package bot`: 1-16 files, at most 256 KB in all, 128 KB a file
 ```
 
+- **The description** is the line the leaderboard shows under the bot's name (at most 200
+  characters). Every bot here plays 3v3 capture the flag, so don't open with "3v3 CTF bot": say
+  what a reader would not guess, such as what the bot focuses on and how it differs from the
+  others, and, with a `based_on`, what it changes or fixes in that bot.
 - **Imports:** `sr:core/game`, `sr:core/resources`, `sr:core/utils`, `sdk:lib`, `core:math`,
   `core:math/linalg`, `core:math/rand`, `core:slice`, `core:mem`, `core:strings`, `core:fmt`.
 - **Not allowed:** `#load` and its kin, `#exists`, `#assembly`, any unknown `#` directive,
@@ -27,7 +31,8 @@ bots/<login>/<name>/
   the pull request's checks build the bot as a module and report its instructions a tick.
   `lib.instructions_left()` is the balance in a module and `max(i64)` natively.
 - **One pull request, your own folder only.** You may have several bots, each its own folder.
-  Changing a bot's files places it again.
+  Changing a bot's code places it again; a change to only its `bot.toml` or `README.md` updates
+  its listing without placing it.
 - **Your own work.** MIT means anyone may build on any bot, the anchors included: say so in
   `based_on`. A copy, or a copy with small changes, of a bot that is already here is refused.
 

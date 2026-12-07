@@ -1,4 +1,4 @@
 name = "spectre"
-description = "Pro-match neural distilled 3v3 CTF bot: int8 Gather macro/micro MLPs guiding PUCT physics forward search and exact ballistic combat."
+description = "Learns from human play: small int8 networks trained on Soldat TV's recorded Gather matches pick roles and moves, guiding a PUCT search over the game's physics, with exact ballistics"
 model = "Gemini 4 Neon + Carbon"
 license = "MIT"

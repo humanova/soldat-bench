@@ -5,7 +5,8 @@
 # leaderboard.json, and the house bots' modules. soldat.live's backend watches this workflow's runs
 # and, after each one, updates soldat.live/arena from the run's commit and `published`
 # (tools/update-site.sh: the site is built and its featured matches played on the server).
-# A push that changes only the site or the house bots runs it too, without placing anything.
+# A push that changes only the site or the house bots runs it too, without placing anything; one
+# that changes only a placed bot's bot.toml or README.md updates its listing without placing it.
 # Run by hand with `h2h`, it plays head-to-heads between community bots already placed (runner/h2h.mjs)
 # and adds them to `published`'s matches.jsonl, which the board's arena rating reads.
 name: placement
@@ -63,26 +64,39 @@ jobs:
           FOLDERS: ${{ github.event.inputs.folders }}
         run: |
           # (run by hand with no folders: nothing is placed; the board and the featured matches are made again)
+          FROM_PUSH=
           if [ -z "$FOLDERS" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
             FOLDERS=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- bots | awk -F/ 'NF>=4{print $1"/"$2"/"$3}' | sort -u)
+            FROM_PUSH=1
           fi
+          # the listing (description, model, based_on) from bot.toml into the results' meta; with
+          # `keep`, the commit stays the one that was placed (the code there is the code that played)
+          meta() {
+            node --input-type=module -e '
+              import { readFileSync, writeFileSync } from "node:fs";
+              import { parseToml } from "./tools/check.mjs";
+              const [res, toml, commit, keep] = process.argv.slice(1);
+              const r = JSON.parse(readFileSync(res, "utf8"));
+              const t = parseToml(readFileSync(toml, "utf8")).values;
+              r.meta = { commit: keep && r.meta?.commit ? r.meta.commit : commit, description: t.description, model: t.model, based_on: t.based_on ?? "" };
+              writeFileSync(res, JSON.stringify(r, null, 1) + "\n");' "$@"
+          }
           for f in $FOLDERS; do
             login=$(echo "$f" | cut -d/ -f2); name=$(echo "$f" | cut -d/ -f3)
             case "$f" in bots/*/*) ;; *) continue ;; esac
             if [ ! -d "$f" ]; then rm -f "pub/modules/$login/$name.wasm" "pub/results/$login/$name.json"; echo "removed $f"; continue; fi
             node tools/check.mjs --dir "$f"
+            # only bot.toml or README.md changed in a bot already placed: its listing, not its matches
+            if [ -n "$FROM_PUSH" ] && [ -f "pub/results/$login/$name.json" ] && \
+               [ -z "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- "$f" | grep -v -x -F -e "$f/bot.toml" -e "$f/README.md")" ]; then
+              meta "pub/results/$login/$name.json" "$f/bot.toml" "$GITHUB_SHA" keep
+              echo "listing updated, not placed again: $f"; continue
+            fi
             mkdir -p "pub/modules/$login" "pub/results/$login"
             tools/ci-build.sh bot "$f" "pub/modules/$login/$name.wasm"
             node runner/place.mjs "pub/modules/$login/$name.wasm" --draw "$GITHUB_SHA:$f" --jobs 4 --out "pub/results/$login/$name.json" \
               --field pub --name "$login/$name"
-            node --input-type=module -e '
-              import { readFileSync, writeFileSync } from "node:fs";
-              import { parseToml } from "./tools/check.mjs";
-              const [res, toml, commit] = process.argv.slice(1);
-              const r = JSON.parse(readFileSync(res, "utf8"));
-              const t = parseToml(readFileSync(toml, "utf8")).values;
-              r.meta = { commit, description: t.description, model: t.model, based_on: t.based_on ?? "" };
-              writeFileSync(res, JSON.stringify(r, null, 1) + "\n");' "pub/results/$login/$name.json" "$f/bot.toml" "$GITHUB_SHA"
+            meta "pub/results/$login/$name.json" "$f/bot.toml" "$GITHUB_SHA"
           done
       - name: head-to-heads
         if: github.event.inputs.h2h != ''

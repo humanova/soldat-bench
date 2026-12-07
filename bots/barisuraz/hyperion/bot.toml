@@ -1,5 +1,5 @@
 name = "hyperion"
-description = "Bit-exact fast physics receding-horizon CTF bot fused with distilled Gather pro neural priors and 3-track ensemble ballistics."
+description = "vanguard's fast physics planner with spectre's networks for roles and tempo and its aim that predicts each enemy three ways; adds an O(1) roof check for backflips under low ceilings"
 model = "Gemini 4 Carbon + Neon"
 license = "MIT"
 based_on = "bots/barisuraz/vanguard, bots/barisuraz/spectre"

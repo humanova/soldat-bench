@@ -1,4 +1,4 @@
 name = "vanguard"
-description = "Threat-aware 3v3 CTF tactician: bank-bursting forward rollouts, pole body-blocking, flag relays, adaptive Gather loadouts, and spread-cancelled ballistics"
+description = "Written from scratch on a bit-exact fast physics sim: spends banked compute on long movement rollouts, body-blocks the flag pole, relays the flag, and aims by cancelling gun spread"
 model = "Gemini 4 Neon + Carbon"
 license = "MIT"

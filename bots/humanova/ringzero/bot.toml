@@ -1,5 +1,5 @@
 name = "ringzero"
-description = "3v3 CTF bot: superman jet-roll movement, simulated grenade throws at any enemy in range, flag-run planner"
+description = "flagrun-v2 with human-rate grenades: throws at any enemy 90-420 px away when a 65-tick simulated throw lands, plus superman prone-jet flights and a flag-run planner"
 model = "Opus 5.5"
 license = "MIT"
 based_on = "house/flagrun-v2"
