@@ -1,7 +1,7 @@
 {
  "kind": "soldat-bench-community",
  "version": 2,
- "updated": "2026-12-06T15:51:38.678Z",
+ "updated": "2026-12-07T08:13:48.978Z",
  "repo": "humanova/soldat-bench",
  "arena": "among all the bots: one Bradley-Terry fit over every bot's matches against the house bots and against each other, flagrun-v2-max = 0, flagrun-v2-mid = -171, flagrun-v2 = -444 pinned; a bot's matches against one house bot count at most 32 matches' worth, every pairing gets 1 more draw; same-author matches do not count; bots in a run of neighbours not told apart (95 %) share a rank range",
  "scales": {
@@ -10,6 +10,34 @@
   "note": "house view: the two scales are not joined; a bot is shown on the top scale once it has a rating there"
  },
  "bots": [
+  {
+   "login": "humanova",
+   "name": "kronos",
+   "description": "3v3 CTF bot: fast-sim backflip and superman flight, contact-first lethal grenade engine, ready-tick 3-track ensemble Deagles, and modular Tactical_Order macro.",
+   "model": "Gemini 4 Neon",
+   "based_on": "bots/barisuraz/hyperion, bots/humanova/ringzero",
+   "placed": "2026-12-07T08:13:48.859Z",
+   "commit": "06528fed7644d44b356acba7f1dd3c3cf6521b13",
+   "module": "modules/humanova/kronos.wasm",
+   "source": "https://github.com/humanova/soldat-bench/tree/06528fed7644d44b356acba7f1dd3c3cf6521b13/bots/humanova/kronos",
+   "scale": "top",
+   "rating": 235,
+   "low": 156,
+   "high": 315,
+   "ranks": "1–4",
+   "clear_of_next": false,
+   "matches": 166,
+   "h2h_matches": 96,
+   "house": {
+    "scale": "top",
+    "rating": 261,
+    "low": 148,
+    "high": 393,
+    "rank": 1,
+    "matches": 70
+   },
+   "rank": 1
+  },
   {
    "login": "humanova",
    "name": "ringzero",
@@ -21,10 +49,10 @@
    "module": "modules/humanova/ringzero.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/0b7cfcf0e777c1e039bff88eab50fef023f56b82/bots/humanova/ringzero",
    "scale": "top",
-   "rating": 188,
-   "low": 117,
-   "high": 259,
-   "ranks": "1–3",
+   "rating": 180,
+   "low": 111,
+   "high": 248,
+   "ranks": "1–4",
    "clear_of_next": false,
    "matches": 294,
    "h2h_matches": 160,
@@ -33,10 +61,10 @@
     "rating": 212,
     "low": 140,
     "high": 290,
-    "rank": 1,
+    "rank": 2,
     "matches": 134
    },
-   "rank": 1
+   "rank": 2
   },
   {
    "login": "barisuraz",
@@ -49,22 +77,22 @@
    "module": "modules/barisuraz/hyperion.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/b796194f4fad39732b47aae935c9c2259a6803f0/bots/barisuraz/hyperion",
    "scale": "top",
-   "rating": 135,
+   "rating": 126,
    "low": 50,
-   "high": 221,
-   "ranks": "1–3",
+   "high": 202,
+   "ranks": "1–4",
    "clear_of_next": false,
-   "matches": 118,
-   "h2h_matches": 48,
+   "matches": 150,
+   "h2h_matches": 80,
    "house": {
     "scale": "top",
     "rating": 159,
     "low": 61,
     "high": 267,
-    "rank": 2,
+    "rank": 3,
     "matches": 70
    },
-   "rank": 2
+   "rank": 3
   },
   {
    "login": "barisuraz",
@@ -77,22 +105,22 @@
    "module": "modules/barisuraz/vanguard.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/a8e7aadf0869270a7cf441e20799b0e76f83c536/bots/barisuraz/vanguard",
    "scale": "top",
-   "rating": 70,
-   "low": -11,
-   "high": 151,
-   "ranks": "1–3",
+   "rating": 45,
+   "low": -29,
+   "high": 118,
+   "ranks": "1–4",
    "clear_of_next": true,
-   "matches": 198,
-   "h2h_matches": 64,
+   "matches": 230,
+   "h2h_matches": 96,
    "house": {
     "scale": "top",
     "rating": 147,
     "low": 81,
     "high": 217,
-    "rank": 3,
+    "rank": 4,
     "matches": 134
    },
-   "rank": 3
+   "rank": 4
   },
   {
    "login": "barisuraz",
@@ -105,22 +133,22 @@
    "module": "modules/barisuraz/spectre.wasm",
    "source": "https://github.com/humanova/soldat-bench/tree/73d380156212197b976b88b38bec090fc31135f4/bots/barisuraz/spectre",
    "scale": "top",
-   "rating": -73,
-   "low": -150,
-   "high": 4,
-   "ranks": "4",
+   "rating": -57,
+   "low": -129,
+   "high": 14,
+   "ranks": "5",
    "clear_of_next": null,
-   "matches": 118,
-   "h2h_matches": 48,
+   "matches": 150,
+   "h2h_matches": 80,
    "house": {
     "scale": "top",
     "rating": -69,
     "low": -159,
     "high": 23,
-    "rank": 4,
+    "rank": 5,
     "matches": 70
    },
-   "rank": 4
+   "rank": 5
   }
  ],
  "pairings": [
@@ -150,6 +178,33 @@
    "l": 24,
    "caps": 253,
    "opp_caps": 260
+  },
+  {
+   "a": "barisuraz/hyperion",
+   "b": "humanova/kronos",
+   "w": 9,
+   "d": 3,
+   "l": 20,
+   "caps": 172,
+   "opp_caps": 215
+  },
+  {
+   "a": "barisuraz/vanguard",
+   "b": "humanova/kronos",
+   "w": 4,
+   "d": 2,
+   "l": 26,
+   "caps": 156,
+   "opp_caps": 222
+  },
+  {
+   "a": "barisuraz/spectre",
+   "b": "humanova/kronos",
+   "w": 5,
+   "d": 4,
+   "l": 23,
+   "caps": 118,
+   "opp_caps": 228
   }
  ]
 }
