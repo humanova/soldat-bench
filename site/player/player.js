@@ -63,6 +63,7 @@
 // The page around it (embed.js) may call window.flagrunPlayer.{play,pause,release,state}().
 import { gameBase } from './config.js';
 import { volumeControl, gain } from './volume.js';
+import { gunNode } from './guns.js';
 
 const q = new URLSearchParams(location.search);
 if (q.get('clock') === 'timer') {
@@ -325,7 +326,7 @@ function applySide() {
   const team = (slot) => (side.players.find((p) => p.slot === slot) || {}).team || 0;
   marks.caps = side.events.filter((e) => e.type === 'cap').map((e) => ({ tick: e.tick, team: e.team, text: `${TEAMS[e.team]} scores: ${name(e.slot)}` }));
   marks.kills = side.events.filter((e) => e.type === 'kill' && e.killer !== e.victim)
-    .map((e) => ({ tick: e.tick, team: team(e.killer), text: `${name(e.killer)} killed ${name(e.victim)} (${String(e.weapon).replace(/_/g, ' ')})` }));
+    .map((e) => ({ tick: e.tick, team: team(e.killer), text: `${name(e.killer)} killed ${name(e.victim)}`, weapon: e.weapon }));
   roster = side.players.map((p) => ({ ...p, dead: false }));
   marks.source = 'sidecar';
   if (ready) showBar();
@@ -600,6 +601,7 @@ function showTip(x) {
   const r = bar.line.getBoundingClientRect();
   const m = !scrub && markAt(x);
   bar.tip.textContent = m ? `${timeText(m.tick - start0(), true)} · ${m.text}${m.cap ? ' (click: 4 s before)' : ''}` : timeText(tickAt(x) - start0(), true);
+  if (m && m.weapon != null) bar.tip.append(' ', gunNode(m.weapon)); // a kill: the gun's picture
   bar.tip.hidden = false;
   const w = bar.tip.offsetWidth;
   bar.tip.style.left = `${Math.min(r.width - w / 2, Math.max(w / 2, x - r.left))}px`;

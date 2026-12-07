@@ -6,6 +6,11 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const PAD = [['←', '', 0], ['→', '', 1], ['▲', '', 2], ['▼', '', 3], ['J', 'jet', 5], ['F', 'fire', 6], ['G', 'nade', 7], ['R', 'rel', 8]];
 export const label = (d, s) => (s.team === 1 ? 'A' : 'B') + (d.soldiers.filter((x) => x.team === s.team).indexOf(s) + 1);
 
+// the gun: its picture when the page gives one (weaponSrc), with its name as alt and title; else the name
+const gunHtml = (s) => s.weaponSrc
+  ? `<img class="gun-ic" src="${esc(s.weaponSrc)}" srcset="${esc(s.weaponSrc)} 2x" alt="${esc(s.weapon || '')}" title="${esc(s.weapon || '')}">`
+  : `<span>${esc(s.weapon || '')}</span>`;
+
 // what a bot says, made safe to show: control characters out, cut to `n` characters
 export const clip = (t, n) => { const v = String(t || '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' '); return v.length > n ? v.slice(0, n - 1) + '…' : v; };
 export function sanitize(d) {
@@ -41,7 +46,7 @@ export function card(d, s, o = {}) {
     const nades = s.nades >= 0 ? `<span class="pips nade" title="grenades">${[0, 1].map((i) => `<i class="${i < s.nades ? '' : 'o'}"></i>`).join('')}</span>` : '';
     body = `<div class="c2"><span class="bar${s.health < 50 ? ' low' : ''}" title="health"><u><i style="width:${s.health}%"></i></u><b>${s.health}</b></span>`
       + `<span class="bar jet" title="jet fuel"><u><i style="width:${Math.max(0, s.jet)}%"></i></u></span>`
-      + `<span class="gun"><span>${esc(s.weapon || '')}</span>${ammo}${nades}</span></div>`;
+      + `<span class="gun">${gunHtml(s)}${ammo}${nades}</span></div>`;
   }
   // now: the keys, the aim
   const pad = PAD.map(([g, c, bit], i) => `<i class="${s.buttons & (1 << bit) ? 'on ' + c : ''}${i === 4 ? ' gap' : ''}">${g}</i>`).join('');

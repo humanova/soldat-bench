@@ -151,6 +151,7 @@ input:focus { outline: none; }
 .card .bar b { color: var(--text); font-weight: 400; min-width: 2.2ch; font-variant-numeric: tabular-nums; }
 .card .gun { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
 .card .gun span { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.card .gun .gun-ic { flex: none; display: block; }
 .card .pips { display: inline-flex; gap: 2px; }
 .card .pips i { width: 3px; height: 9px; background: var(--teamchat); } .card .pips i.o { background: var(--deep); }
 .card .pips.nade i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-hi); } .card .pips.nade i.o { background: var(--deep); }
@@ -244,6 +245,7 @@ footer a:hover { color: var(--text); }
 
 <script type="module">
 import { card, sanitize } from './arena/cards.js';
+import { gun } from './player/guns.js';
 const qs = new URLSearchParams(location.search);
 const EMBED = 'arena/embed.html';
 const EMBED_ORIGIN = location.origin;
@@ -394,9 +396,7 @@ $('strip').addEventListener('click', (e) => {
   frame?.contentWindow.postMessage({ type: 'arena-cmd', cmd: 'seek', tick: t }, EMBED_ORIGIN);
 });
 // inspect() as the cards read it (the workshop's adapter): teams 1 and 2, health and jet in
-// percent, the gun's name and clip, the buttons as bits, the plan from this tick on
-const WEAPON_NAMES = ['Punch', 'Desert Eagles', 'HK MP5', 'Ak-74', 'Steyr AUG', 'Spas-12', 'Ruger 77', 'M79', 'Barrett M82A1',
-  'FN Minimi', 'XM214 Minigun', 'USSOCOM', 'Combat Knife', 'Chainsaw', 'M72 LAW', 'Frag Grenade', 'Thrown Knife'];
+// percent, the gun (its name and picture, player/guns.js) and clip, the buttons as bits, the plan from this tick on
 const CLIP = [1, 7, 25, 35, 26, 7, 3, 1, 10, 50, 100, 12, 1, 200, 1, 1, 0];
 function normalize(ins) {
   const weapons = T.info?.weapons || [];
@@ -415,7 +415,7 @@ function normalize(ins) {
         ...s, slot: s.slot + 1, team,
         health: Math.max(0, Math.round((100 * s.health) / 150)),
         jet: s.jetMax > 0 ? Math.round((100 * s.jet) / s.jetMax) : 0,
-        weapon: WEAPON_NAMES[wi] || String(s.weapon || '').replace(/_/g, ' '), clip: CLIP[wi] ?? 0,
+        weapon: gun(s.weapon).name, weaponSrc: gun(s.weapon).src, clip: CLIP[wi] ?? 0,
         flag: s.flag ? (team === 1 ? 2 : 1) : 0, buttons: s.buttonBits ?? 0, plan,
       };
     }),
