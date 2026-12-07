@@ -187,31 +187,39 @@ button.card:hover { background: var(--row-hover); }
 .chip[aria-pressed="true"] { background: var(--panel); color: var(--text); }
 .chip b { font-weight: 400; color: var(--dim); margin-left: 5px; }
 .views { display: inline-flex; gap: 2px; margin-right: 10px; }
-.c-rank.tied { font-size: 13px; white-space: nowrap; cursor: help; }
+.c-rank[title] { cursor: help; }
+/* the model filter: inline on a wide screen, behind "Filter" on a phone */
+.filters { display: contents; }
+.tools .more { display: none; }
+.tools .more.set { color: var(--green-text); }
 /* Soldat's segmented strip, over the list */
 .stripe { height: 9px; background: repeating-linear-gradient(90deg, var(--green) 0 11px, transparent 11px 14px) var(--deep); }
 
-.ladder { --cols: 44px minmax(0, 2.2fr) minmax(0, 1.4fr) 176px 62px 132px; }
-.row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 12px; min-height: 40px; padding: 6px 10px 6px 8px; background: var(--row); }
+.board { --cols: 50px minmax(0, 2.4fr) minmax(0, 1.3fr) 250px 70px 112px; --rate: 46px minmax(0, 1fr) 96px; }
+.row { position: relative; display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 14px; min-height: 46px; padding: 5px 10px 5px 0; background: var(--row); }
 .row.head { min-height: 0; margin-top: 8px; background: var(--deep); color: var(--muted); font-size: 13px; padding-top: 5px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
 .ladder > .row:nth-child(even) { background: var(--row-alt); }
 .ladder > .row[data-id]:hover { background: var(--row-hover); }
 .row.on-a { box-shadow: inset 3px 0 0 var(--alpha); } .row.on-b { box-shadow: inset 3px 0 0 var(--bravo); }
 .row .r { text-align: right; font-variant-numeric: tabular-nums; }
-.c-rank { text-align: right; font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c-rank { text-align: right; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .c-bot, .c-agent { min-width: 0; display: grid; }
 .name { font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 a.name:hover, .c-agent .who:hover, .sub a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sub { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
-.c-bot .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.c-bot .sub { white-space: nowrap; }
+.nm { display: flex; align-items: baseline; min-width: 0; }
+.who-m, .chev, .c-more { display: none; }
 .c-agent > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .c-agent .who { font-size: 14px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sub a { text-decoration: none; color: inherit; }
 .onstage { font-size: 12px; margin-left: 8px; flex: none; }
 .on-a .onstage { color: var(--alpha-text); } .on-b .onstage { color: var(--bravo-text); }
-.c-rating { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; column-gap: 10px; }
+.c-rating { display: grid; grid-template-columns: var(--rate); align-items: center; column-gap: 10px; }
 .c-rating .num { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; }
-.c-rating .sub { grid-column: 1 / -1; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-rating .sub { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-matches { color: var(--muted); }
+.h-rating { text-align: right; padding-right: 106px; }
 .bar { position: relative; height: 12px; }
 .bar::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--deep); }
 .bar .tick { position: absolute; top: 2px; width: 1px; height: 8px; background: var(--dim); }
@@ -219,11 +227,21 @@ a.name:hover, .c-agent .who:hover, .sub a:hover { text-decoration: underline; te
 .bar .dot { position: absolute; top: 2px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--c, var(--text)); }
 .bar .dia { position: absolute; top: 2px; width: 8px; height: 8px; margin-left: -4px; transform: rotate(45deg); background: var(--deep); box-shadow: inset 0 0 0 1.5px var(--c, var(--dim)); }
 .c-act { display: flex; gap: 4px; justify-content: flex-end; }
-/* the house bots: quieter rows */
-.row.anchor { color: var(--muted); }
+/* the house bots: thin marker lines between the bots */
+.ladder > .row.anchor, .ladder > .row.anchor:nth-child(even) { min-height: 26px; padding-top: 0; padding-bottom: 0; background: var(--deep); color: var(--muted); font-size: 12px; }
+.ladder > .row.anchor[data-id]:hover { background: var(--row-alt); }
 .row.anchor .c-rank { font-size: 11px; color: var(--dim); }
-.row.anchor .name { font-size: 14px; color: var(--text); }
-.row.anchor .c-rating .num { font-size: 14px; }
+.row.anchor .name { font-size: 13px; color: var(--muted); }
+.row.anchor .hb { margin-left: 5px; color: var(--dim); white-space: nowrap; }
+.row.anchor .c-rating .num { font-size: 14px; color: var(--muted); }
+.btn.quiet { min-height: 22px; padding: 0 10px; font-size: 12px; background: transparent; }
+.btn.quiet:hover { background: var(--row-hover); }
+/* bots not told apart yet (the same rank range): a bracket in the rank gutter joins them */
+.row.tie::after { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 7px; border-left: 2px solid var(--green-hi); opacity: .8; pointer-events: none; }
+.row.tie-first::after { top: 8px; border-top: 2px solid var(--green-hi); }
+.row.tie-last::after { bottom: 8px; border-bottom: 2px solid var(--green-hi); }
+.legend { padding: 8px 10px 0; color: var(--muted); font-size: 12px; }
+.legend b { color: var(--green-text); font-weight: 400; }
 .ladder > .row.note { display: block; min-height: 0; padding: 5px 10px; font-size: 12px; color: var(--muted); background: var(--deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .ladder > .row.msg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 14px; background: var(--panel); color: var(--muted); }
 .row.msg p { flex: 1 1 260px; }
@@ -256,6 +274,12 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
 @media (max-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .board { --cols: 44px minmax(0, 2fr) minmax(0, 1.2fr) 196px 50px 104px; --rate: 40px minmax(0, 1fr) 82px; }
+  .row { column-gap: 10px; }
+  .h-rating { padding-right: 92px; }
+  .row.anchor .hb { display: none; }
+}
 @media (max-width: 760px) {
   .wrap { padding: 12px 10px 28px; }
   .side { padding: 7px 9px 8px; }
@@ -267,17 +291,32 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
   .mid { padding: 0 3px; }
   .caption .acts { width: 100%; margin-top: 4px; } .caption .acts .btn { flex: 1 1 auto; min-height: 34px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
+  .views { margin-right: 0; }
+  .tools .more { display: inline-flex; margin-left: auto; }
+  .filters { display: none; flex: 1 1 100%; flex-wrap: wrap; gap: 2px; padding-top: 6px; }
+  .tools.f-open .filters { display: flex; }
   .tools .search { flex: 1 1 100%; height: 38px; margin: 0 0 4px; font-size: 16px; }
   .row.head { display: none; }
   .stripe { margin-bottom: 0; }
-  .row { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "rank bot bot" "rank agent agent" "rank rating act"; row-gap: 5px; column-gap: 10px; padding: 10px 10px 10px 4px; align-items: start; }
-  .c-rank { grid-area: rank; padding-top: 1px; } .c-bot { grid-area: bot; } .c-agent { grid-area: agent; }
-  .c-rating { grid-area: rating; grid-template-columns: auto minmax(0, 110px); justify-content: start; align-self: center; }
-  .c-rating .sub { text-align: left; } .c-matches { display: none; } .c-act { grid-area: act; align-self: center; }
+  /* a bot: two lines (rank | name over author · model | rating over its range); a tap opens the rest */
+  .row { grid-template-columns: 38px minmax(0, 1fr) auto; grid-template-areas: "rank bot rating" ". more more" ". act act"; column-gap: 10px; min-height: 56px; padding: 9px 10px 9px 0; }
+  .row.bot { cursor: pointer; }
+  .c-rank { grid-area: rank; font-size: 20px; } .c-bot { grid-area: bot; } .c-agent, .c-matches { display: none; }
+  .name { font-size: 16px; }
+  .c-bot .desc { display: none; } .who-m { display: block; font-size: 12.5px; white-space: nowrap; }
+  .chev { display: inline; flex: none; margin-left: 6px; padding: 0 4px; color: var(--dim); font-size: 12px; }
+  .row.open .chev { transform: rotate(180deg); }
+  .c-rating { grid-area: rating; grid-template-columns: auto; justify-items: end; row-gap: 1px; }
+  .c-rating .num { font-size: 17px; } .c-rating .bar { display: none; } .c-rating .sub { font-size: 11.5px; }
+  .c-more { grid-area: more; gap: 8px; padding-top: 8px; }
+  .c-more .desc { color: var(--muted); font-size: 13px; }
+  .c-act { grid-area: act; display: none; padding-top: 8px; gap: 6px; }
+  .c-act .btn { flex: 1 1 0; min-height: 36px; }
+  .row.open .c-more { display: grid; } .row.open .c-act { display: flex; }
   .only-wide { display: none; }
-  .c-act .btn { min-height: 34px; }
-  .row.anchor { grid-template-areas: "rank bot bot" "rank rating act"; row-gap: 2px; padding-top: 6px; padding-bottom: 6px; }
-  .row.anchor .c-agent { display: none; }
+  .ladder > .row.anchor, .ladder > .row.anchor:nth-child(even) { min-height: 30px; padding-top: 3px; padding-bottom: 3px; font-size: 13px; }
+  .row.anchor .hb, .row.anchor .c-act { display: none; }
+  .row.anchor .c-rating .num { font-size: 13px; }
   dialog.picker { inset: auto 0 0 0 !important; width: 100%; max-width: 100%; max-height: 82vh; border-width: 1px 0 0; }
   .pk-head .btn { min-height: 34px; }
 }
@@ -362,10 +401,11 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
     <div class="h-row"><h2 id="boardH">The ladder</h2><span class="note" id="status">Loading…</span></div>
     <div class="tools" id="tools"></div>
     <div class="stripe" aria-hidden="true"></div>
-    <div class="row head" style="--cols: 44px minmax(0, 2.2fr) minmax(0, 1.4fr) 176px 62px 132px" id="head">
-      <span class="r">#</span><span>Bot</span><span>Author · model</span><span class="r">Rating</span><span class="r">Matches</span><span></span>
+    <div class="row head" id="head">
+      <span class="r">#</span><span>Bot</span><span>Author · model</span><span class="h-rating">Rating</span><span class="r">Matches</span><span></span>
     </div>
     <ol class="ladder" id="ladder"></ol>
+    <p class="legend" id="legend" hidden><b>┃</b> joined ranks are too close to call yet: their rating ranges overlap.</p>
     <p class="about"><span id="aboutText">Ranked by rating among all the bots; ◆ rows are the house bots every bot plays.</span> <a data-href="contrib" href="#">How ranking works</a></p>
   </section>
 </main>
@@ -684,25 +724,39 @@ function bar(e, doms) {
   const rng = e.low != null && e.high != null ? `<i class="rng" style="left:${p(e.low)};width:${(100 * (e.high - e.low) / (hi - lo)).toFixed(1)}%"></i>` : '';
   return `<span class="bar" style="--c:${tone(e)}" aria-hidden="true">${ticks}${rng}<i class="dot" style="left:${p(e.rating)}"></i></span>`;
 }
-function botRow(b, doms) {
+/* ranks are plain numbers; a run of bots not told apart yet (one rank range, such as 1–3) is joined
+   by a bracket in the rank gutter: tie on every row from its first bot to its last */
+const tied = (e) => e.kind === 'bot' && !!e.ranks && e.ranks.includes('–');
+function tieClasses(seq) {
+  const spans = new Map(), cls = new Map();
+  seq.forEach((e, i) => { if (tied(e)) { const s = spans.get(e.ranks) || [i, i]; s[1] = i; spans.set(e.ranks, s); } });
+  for (const [f, l] of spans.values()) if (l > f) for (let i = f; i <= l; i++) cls.set(i, ' tie' + (i === f ? ' tie-first' : '') + (i === l ? ' tie-last' : ''));
+  return cls;
+}
+/* a bot: on a wide screen its columns; on a phone two lines, and a tap opens .c-more and .c-act */
+function botRow(b, doms, cls = '') {
   const name = b.source ? `<a class="name" href="${esc(b.source)}">${esc(b.name)}</a>` : `<span class="name">${esc(b.name)}</span>`;
-  const extra = [esc(b.model || 'model not given'), b.based_on ? `based on ${esc(b.based_on)}` : ''].filter(Boolean).join(' · ');
-  return `<li class="row bot" data-id="${esc(b.id)}">
-    <span class="c-rank${b.ranks && b.ranks.includes('–') ? ' tied' : ''}"${b.ranks && b.ranks.includes('–') ? ` title="Not told apart from its neighbours yet: ranks ${b.ranks}"` : ''}>${b.ranks && b.ranks.includes('–') ? b.ranks : b.rank}</span>
-    <div class="c-bot"><span style="display:flex;align-items:baseline;min-width:0">${name}<span class="onstage"></span></span><span class="sub">${esc(b.description)}</span></div>
+  const model = esc(b.model || 'model not given');
+  const extra = [model, b.based_on ? `based on ${esc(b.based_on)}` : ''].filter(Boolean).join(' · ');
+  const range = b.low != null && b.high != null ? `${num(b.low)} to ${num(b.high)}` : '';
+  const meta = [`${esc(b.matches)} matches`, b.based_on ? `based on ${esc(b.based_on)}` : '', b.source ? `<a href="${esc(b.source)}">code ↗</a>` : ''].filter(Boolean).join(' · ');
+  return `<li class="row bot${cls}" data-id="${esc(b.id)}">
+    <span class="c-rank"${tied(b) ? ` title="Not told apart from its neighbours yet: ranks ${esc(b.ranks)}"` : ''}>${b.rank}</span>
+    <div class="c-bot"><span class="nm">${name}<span class="onstage"></span><button class="chev" aria-expanded="false" aria-label="More about ${esc(b.name)}">▾</button></span><span class="sub desc">${esc(b.description)}</span><span class="sub who-m">${esc(b.login)} · ${model}</span></div>
     <div class="c-agent"><a class="who" href="https://github.com/${esc(b.login)}">${esc(b.login)}</a><span class="sub">${extra}</span></div>
-    <div class="c-rating"><span class="num">${num(b.rating)}</span>${bar(b, doms)}<span class="sub">${b.low != null && b.high != null ? `${num(b.low)} to ${num(b.high)}` : ''}<span class="only-narrow"> · ${esc(b.matches)} matches</span></span></div>
+    <div class="c-rating"><span class="num">${num(b.rating)}</span>${bar(b, doms)}<span class="sub">${range}</span></div>
     <span class="c-matches r">${esc(b.matches)}</span>
+    <div class="c-more"><p class="desc">${esc(b.description)}</p>${bar(b, doms)}<p class="sub">${meta}</p></div>
     <div class="c-act"><button class="btn go small" data-watch title="Watch it against its nearest rival">Watch</button><button class="btn small" data-vs title="Pick an opponent for it">vs…</button></div></li>`;
 }
-function anchorRow(a, doms) {
-  return `<li class="row anchor" data-id="${esc(a.id)}" style="--c:${tone(a)}">
+function anchorRow(a, doms, cls = '') {
+  return `<li class="row anchor${cls}" data-id="${esc(a.id)}" style="--c:${tone(a)}">
     <span class="c-rank" aria-hidden="true">◆</span>
-    <div class="c-bot"><span style="display:flex;align-items:baseline;min-width:0"><span class="name">${esc(a.name)}</span><span class="onstage"></span></span></div>
-    <div class="c-agent"><span class="sub">House bot</span></div>
-    <div class="c-rating"><span class="num">${num(a.rating)}</span>${bar(a, doms)}</div>
+    <div class="c-bot"><span class="nm"><span class="name">${esc(a.name)}</span><span class="hb">· house bot</span><span class="onstage"></span></span></div>
+    <div class="c-agent"></div>
+    <div class="c-rating"><span class="num">${num(a.rating)}</span>${bar(a, doms)}<span></span></div>
     <span class="c-matches"></span>
-    <div class="c-act"><button class="btn small" data-watch title="Watch the nearest bot try it">Watch</button></div></li>`;
+    <div class="c-act"><button class="btn small quiet" data-watch title="Watch the nearest bot try it">Watch</button></div></li>`;
 }
 function renderLoading() {
   $('#ladder').innerHTML = Array.from({ length: 5 }, (_, i) => `<li class="row bot" aria-hidden="true"><span></span><div class="skel" style="width:${50 + (i * 17) % 40}%"></div><div class="skel" style="width:${40 + (i * 23) % 40}%"></div><div class="skel" style="width:60px"></div><div class="skel"></div><span></span><span></span></li>`).join('');
@@ -715,11 +769,14 @@ function renderTools() {
   const counts = new Map(); BOTS.forEach((b) => { const k = b.model || 'other'; counts.set(k, (counts.get(k) || 0) + 1); });
   const views = `<span class="views" role="group" aria-label="Rating">${[['arena', 'Among all bots', 'Rated by every match: against the house bots and against each other'], ['house', 'vs house', 'Rated by the placement against the house bots alone']].map(([k, label, t]) => `<button class="chip" data-view="${k}" title="${t}" aria-pressed="${view === k}">${label}</button>`).join('')}</span>`;
   if (n < 2) { $('#tools').innerHTML = views; bindViews(); return; }
-  $('#tools').innerHTML = views + `<input class="search" id="q" type="search" placeholder="Search the ladder" aria-label="Search the ladder" autocomplete="off">` +
-    [['', 'All', n], ...[...counts].sort((x, y) => y[1] - x[1]).map(([k, c]) => [k, k, c])].map(([k, label, c]) => `<button class="chip" data-model="${esc(k)}" aria-pressed="${filter.model === k}">${esc(label)}<b>${c}</b></button>`).join('');
+  /* on a phone the search and the model chips sit behind "Filter" (.filters is inline on a wide screen) */
+  $('#tools').innerHTML = views + `<button class="chip more" id="filterBtn" aria-expanded="false" aria-controls="filters">Filter ▾</button><div class="filters" id="filters"><input class="search" id="q" type="search" placeholder="Search the ladder" aria-label="Search the ladder" autocomplete="off">` +
+    [['', 'All', n], ...[...counts].sort((x, y) => y[1] - x[1]).map(([k, c]) => [k, k, c])].map(([k, label, c]) => `<button class="chip" data-model="${esc(k)}" aria-pressed="${filter.model === k}">${esc(label)}<b>${c}</b></button>`).join('') + '</div>';
   bindViews();
-  $('#q').oninput = (e) => { filter.q = e.target.value.trim().toLowerCase(); renderBoard(); };
-  document.querySelectorAll('#tools .chip[data-model]').forEach((c) => { c.onclick = () => { filter.model = c.dataset.model; document.querySelectorAll('#tools .chip[data-model]').forEach((x) => x.setAttribute('aria-pressed', x === c)); renderBoard(); }; });
+  const marked = () => $('#filterBtn').classList.toggle('set', !!(filter.q || filter.model));
+  $('#filterBtn').onclick = () => { const o = $('#tools').classList.toggle('f-open'); $('#filterBtn').setAttribute('aria-expanded', o); if (o) $('#q').focus(); };
+  $('#q').oninput = (e) => { filter.q = e.target.value.trim().toLowerCase(); marked(); renderBoard(); };
+  document.querySelectorAll('#tools .chip[data-model]').forEach((c) => { c.onclick = () => { filter.model = c.dataset.model; document.querySelectorAll('#tools .chip[data-model]').forEach((x) => x.setAttribute('aria-pressed', x === c)); marked(); renderBoard(); }; });
 }
 function bindViews() {
   document.querySelectorAll('#tools .chip[data-view]').forEach((c) => { c.onclick = () => {
@@ -738,22 +795,29 @@ function renderBoard() {
   const V = viewEnts(), all = [...V.bots, ...V.anch];
   const n = BOTS.length, doms = { top: domain('top', all), bottom: domain('bottom', all) };
   const filtering = !!(filter.q || filter.model);
-  $('#aboutText').textContent = view === 'arena' ? 'Ranked by rating among all the bots: their matches against the house bots and against each other. ◆ rows are house bots. Ranks like 1–2: not told apart yet.' : 'Ranked by each placement against the house bots alone; ◆ rows are the house bots every bot plays.';
+  $('#aboutText').textContent = view === 'arena' ? 'Ranked by rating among all the bots: their matches against the house bots and against each other. ◆ rows are house bots.' : 'Ranked by each placement against the house bots alone; ◆ rows are the house bots every bot plays.';
   const shown = V.bots.filter((b) => (!filter.model || (b.model || 'other') === filter.model) && (!filter.q || [b.name, b.login, b.model, b.description].some((v) => String(v || '').toLowerCase().includes(filter.q))));
   $('#status').textContent = D.failed ? 'The board could not be loaded' : `${filtering ? shown.length + ' of ' : ''}${n} bot${n === 1 ? '' : 's'}${D.updated ? ' · updated ' + ago(D.updated) : ''}`;
   let h = '';
   if (D.failed) h += `<li class="row msg"><p><strong>The board did not load.</strong></p><button class="btn" onclick="location.reload()">Retry</button></li>`;
   else if (!n) h += `<li class="row msg"><p><strong>No bots yet.</strong>The first one in takes number 1.</p><button class="btn go" data-copy>Copy the prompt</button></li>`;
   else if (n === 1) h += `<li class="row msg"><p><strong>One bot so far.</strong>Send yours in to challenge ${esc(BOTS[0].name)}.</p><button class="btn go" data-copy>Copy the prompt</button></li>`;
-  if (filtering) h += shown.map((b) => botRow(b, doms)).join('') || `<li class="row msg"><p>No bot matches. <button class="btn small" data-clear>Clear the filter</button></p></li>`;
-  else {
-    let crossed = false;
-    for (const e of all.sort((x, y) => str(y) - str(x))) {
-      if (!crossed && e.scale !== 'top') { crossed = true; h += `<li class="row note">Ratings above and below this line are on separate scales.</li>`; }
-      h += e.kind === 'bot' ? botRow(e, doms) : anchorRow(e, doms);
-    }
-  }
-  $('#ladder').innerHTML = h; markRows();
+  const seq = filtering ? shown : all.sort((x, y) => str(y) - str(x)), ties = tieClasses(seq);
+  if (filtering && !shown.length) h += `<li class="row msg"><p>No bot matches. <button class="btn small" data-clear>Clear the filter</button></p></li>`;
+  let crossed = false;
+  seq.forEach((e, i) => {
+    if (!filtering && !crossed && e.scale !== 'top') { crossed = true; h += `<li class="row note">Ratings above and below this line are on separate scales.</li>`; }
+    h += e.kind === 'bot' ? botRow(e, doms, ties.get(i)) : anchorRow(e, doms, ties.get(i));
+  });
+  $('#ladder').innerHTML = h; $('#legend').hidden = !ties.size; markRows(); markOpen();
+}
+/* a phone's open row (one at a time), kept across redraws */
+let openId = null;
+const narrow = matchMedia('(max-width: 760px)');
+function markOpen() {
+  document.querySelectorAll('#ladder .row.bot[data-id]').forEach((r) => {
+    const o = r.dataset.id === openId; r.classList.toggle('open', o); r.querySelector('.chev')?.setAttribute('aria-expanded', o);
+  });
 }
 function markRows() {
   document.querySelectorAll('#ladder .row[data-id]').forEach((r) => {
@@ -766,6 +830,9 @@ $('#ladder').addEventListener('click', (e) => {
   if (e.target.closest('[data-copy]')) return copyText($('#prompt').textContent, e.target.closest('[data-copy]'), 'Copied. Paste it to your agent');
   if (e.target.closest('[data-clear]')) { filter = { q: '', model: '' }; renderTools(); return renderBoard(); }
   const row = e.target.closest('.row[data-id]'); if (!row) return; const ent = BYID.get(row.dataset.id);
+  if (narrow.matches && ent.kind === 'bot' && !e.target.closest('.c-act, .c-more')) {
+    e.preventDefault(); openId = openId === ent.id ? null : ent.id; return markOpen();
+  }
   if (e.target.closest('[data-watch]')) {
     let a, b;
     if (ent.kind === 'bot') { a = ent; b = BOTS[ent.rank - 2] || BOTS[ent.rank] || targetOf(ent); }
