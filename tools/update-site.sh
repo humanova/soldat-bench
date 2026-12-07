@@ -47,8 +47,28 @@ WEB_GAME_ZIP="$ROOT/web-game/$FILE" "$REPO/tools/site.sh" "$TMP"
 [ -d "$PUB/modules" ] && cp -R "$PUB/modules" "$TMP/modules"
 [ -d "$PUB/results" ] && cp -R "$PUB/results" "$TMP/results"
 [ -f "$TMP/leaderboard.json" ] || echo '{"kind":"soldat-bench-community","version":1,"repo":"humanova/soldat-bench","bots":[]}' > "$TMP/leaderboard.json"
-( cd "$REPO" && nice -n 19 node tools/featured.mjs "$TMP" --draw "$COMMIT" ) \
-  || { echo "update-site: the featured matches failed; the site goes up without them" >&2; rm -rf "$TMP/featured" "$TMP/featured.json"; }
+# the featured matches are played again only when what they depend on changed: the match code, the
+# community bots' modules, the house bots' sources and toolchain (each placement run builds them
+# again, a byte or two apart), the board's order and ratings; a page or a description alone keeps
+# the site's own
+featured_key() {
+  { git -C "$REPO" rev-parse "$COMMIT:tools/featured.mjs" "$COMMIT:runner" "$COMMIT:site/arena" \
+      "$COMMIT:house" "$COMMIT:sdk" "$COMMIT:tools/ci-build.sh"
+    git -C "$REPO" show "$COMMIT:.github/workflows/place.yml" | grep -iE 'odin|llvm|wasi|binaryen|version'
+    ( cd "$1" && find modules -type f -name '*.wasm' 2>/dev/null | LC_ALL=C sort | xargs -r sha256sum )
+    node -e 'const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+      console.log(JSON.stringify((d.bots || []).map((b) => ["login", "name", "module", "placed", "rank", "ranks", "rating", "low", "high", "scale", "house"].map((k) => b[k] ?? null))));' "$1/leaderboard.json"
+  } | sha256sum | cut -d' ' -f1
+}
+KEY="$(featured_key "$TMP")"
+if [ -f "$ROOT/current/featured.json" ] && [ "$(cat "$ROOT/current/featured.key" 2>/dev/null)" = "$KEY" ]; then
+  cp -R "$ROOT/current/featured" "$TMP/featured"; cp "$ROOT/current/featured.json" "$ROOT/current/featured.key" "$TMP/"
+  echo "update-site: same bots, ratings and match code: the featured matches are kept" >&2
+elif ( cd "$REPO" && nice -n 19 node tools/featured.mjs "$TMP" --draw "$COMMIT" ); then
+  echo "$KEY" > "$TMP/featured.key"
+else
+  echo "update-site: the featured matches failed; the site goes up without them" >&2; rm -rf "$TMP/featured" "$TMP/featured.json"
+fi
 
 rm -rf "$NEW"; mv "$TMP" "$NEW"
 ln -sfn "sites/$SHORT" "$ROOT/current.new"
