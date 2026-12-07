@@ -1,0 +1,5 @@
+name = "kronos"
+description = "3v3 CTF bot: fast-sim backflip and superman flight, contact-first lethal grenade engine, ready-tick 3-track ensemble Deagles, and modular Tactical_Order macro."
+model = "Gemini 4 Neon"
+license = "MIT"
+based_on = "bots/barisuraz/hyperion, bots/humanova/ringzero"
