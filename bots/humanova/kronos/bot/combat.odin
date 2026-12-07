@@ -9,7 +9,8 @@ import lib "sdk:lib"
 
 HYP_COUNT      :: 3
 CAND_COUNT     :: 4
-TRACK_LEN      :: 36
+TRACK_LEN      :: 56
+TRACK_SHORT    :: 36
 PRED_RING_LEN  :: 8
 PRED_LAG_TICKS :: 6
 
@@ -196,7 +197,7 @@ enemy_model_update_and_rollout :: proc(b: ^Bots, g: ^game.Game, enemy_id, rollou
 	}
 
 	m.track_len = steps
-	m.valid_track = (steps == TRACK_LEN)
+	m.valid_track = (steps >= TRACK_SHORT)
 	slot_idx := tick & (PRED_RING_LEN - 1)
 	m.ring_tick[slot_idx] = tick
 	for h in 0 ..< HYP_COUNT do m.ring_pred[slot_idx][h] = m.pos[h][PRED_LAG_TICKS - 1]
@@ -256,7 +257,23 @@ combat_begin_tick :: proc(b: ^Bots, g: ^game.Game, hard_stop_fuel: i64) {
 			}
 			continue
 		}
-		enemy_model_update_and_rollout(b, g, i32(i), rollout_len, hard_stop_fuel)
+		e_len: i32 = PRED_LAG_TICKS
+		if any_ready {
+			need_long := false
+			for k in i32(0) ..< b.my_count {
+				sid := b.my_slots[k]
+				ally := &w.soldiers[sid]
+				if !ally.active || ally.vitals.dead || ally.vitals.cease_fire >= 0 do continue
+				d := utils.length(s.body.pos - ally.body.pos)
+				if d <= 560.0 {
+					if e_len < TRACK_SHORT do e_len = TRACK_SHORT
+				} else if d <= 1250.0 && ally.arsenal.primary.ammo > 0 && ally.arsenal.primary.fire_count <= 2 {
+					need_long = true
+				}
+			}
+			if need_long do e_len = TRACK_LEN
+		}
+		enemy_model_update_and_rollout(b, g, i32(i), e_len, hard_stop_fuel)
 		wpn := s.arsenal.primary.weapon
 		reloading := s.arsenal.primary.ammo <= 0 || s.pose.body.id == .Reload || s.pose.body.id == .Clip_Out || s.pose.body.id == .Clip_In
 		b.threat.enemies[i] = Enemy_Sight{
@@ -441,8 +458,7 @@ combat_pre_positioning :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id, o
 	mc := me.body.pos + hitbox_center_offset(me.controls.stance)
 	wpn, sec := me.arsenal.primary.weapon, me.arsenal.secondary.weapon
 	mr := weapon_max_range(wpn)
-	be, pin_be := -1, -1
-	bd, pin_bd, nmd := f32(1e9), f32(1e9), f32(1e9)
+	be, bd, nmd := -1, f32(1e9), f32(1e9)
 	nmp: Vec2
 	los := false
 
@@ -453,9 +469,8 @@ combat_pre_positioning :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id, o
 		if d < nmd do nmd, nmp = d, e.body.pos
 		if d > mr do continue
 		blk := ray_blocked(&g.polymap, mc, e.body.pos + hitbox_center_offset(e.controls.stance), me.team)
-		if !blk {
-			if !los || d < bd do bd, be, los = d, i, true
-			if e.vitals.cease_fire <= 2 && d < pin_bd do pin_bd, pin_be = d, i
+		if !blk && (!los || d < bd) {
+			bd, be, los = d, i, true
 		} else if !los && d < bd {
 			bd, be = d, i
 		}
@@ -465,14 +480,14 @@ combat_pre_positioning :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id, o
 	tgt := &w.soldiers[be]
 	hint.active, hint.nearest_enemy, hint.has_los, hint.anchor_pos = true, i32(be), los, tgt.body.pos
 
-	// Pin combat_aim_active on exact ready firing tick (nav_plan simulates exact movement with this aim)
+	// Pin combat_aim_active on firing tick (wider range + carriers can defend against close chasers)
 	info := &g.resources.weapons[wpn]
 	ready := (me.arsenal.primary.fire_count == 0 && me.arsenal.burst_count == 0) ||
 		(info.stats.start_up_time > 0 && me.arsenal.primary.fire_count == 0 && me.arsenal.primary.startup_count <= 4)
-	pin_lim: f32 = 280.0 if order.carrying_flag else 580.0
-	if pin_be >= 0 && pin_bd < pin_lim && me.vitals.cease_fire < 2 && me.arsenal.primary.ammo > 0 && ready {
-		lt := i32(clamp(pin_bd / max(info.stats.speed, 18.0), 0.0, f32(TRACK_LEN - 1)))
-		_, pc := enemy_pred_pos_at(b, g, i32(pin_be), lt)
+	pin_max_d: f32 = 520.0 if order.carrying_flag else 950.0
+	if los && bd < pin_max_d && me.vitals.cease_fire < 2 && me.arsenal.primary.ammo > 0 && tgt.vitals.cease_fire <= 2 && ready {
+		lt := i32(clamp(bd / max(info.stats.speed, 18.0), 0.0, f32(TRACK_LEN - 1)))
+		_, pc := enemy_pred_pos_at(b, g, i32(be), lt)
 		hint.combat_aim_active, hint.combat_aim = true, pc
 	}
 	if nmd < 30.0 && me.vitals.cease_fire < 0 do hint.evade_melee, hint.evade_melee_pos = true, nmp
@@ -513,7 +528,10 @@ combat_decide_action :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id, ord
 	if order.want_flag_throw && !is_rolling(&me.pose.body) && me.carrying.held != nil {
 		return game.Command{buttons = btns + {.Flag_Throw}, aim = order.flag_throw_aim - move.next_vel}
 	}
-	if move.aim_lock_strict && me.pose.body.id != .Throw do return game.Command{buttons = btns, aim = move.locked_aim}
+	// Only let aim_lock_strict silence combat if we are actually mid-roll or cannot fire right now
+	strict_hold := move.aim_lock_strict && me.pose.body.id != .Throw &&
+		(is_rolling(&me.pose.body) || me.arsenal.primary.ammo <= 0 || me.arsenal.primary.fire_count > 0 || me.vitals.cease_fire >= 0)
+	if strict_hold do return game.Command{buttons = btns, aim = move.locked_aim}
 	if me.pose.body.id == .Throw {
 		// Prevent movement buttons from cancelling an active throw windup
 		when K_GREN_GUARD > 0 {
@@ -610,6 +628,7 @@ combat_decide_action :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id, ord
 		if pri.fire_count == 0 && pri.startup_count == 0 do b.combat.claimed_damage[bslot] += bdmg * 0.75
 		return game.Command{buttons = btns + {.Fire}, aim = baim}
 	}
+	if move.aim_lock_strict && me.pose.body.id != .Throw do return game.Command{buttons = btns, aim = move.locked_aim}
 
 	when K_GREN_V2 != 1 {
 		if me.arsenal.grenades > 0 && me.vitals.cease_fire < 0 && md > 85.0 {
@@ -1077,7 +1096,8 @@ solve_law_shot :: proc(
 weapon_max_range :: proc(wpn: res.Weapon) -> f32 {
 	#partial switch wpn {
 	case .Spas12:                        return 360.0
-	case .MP5, .Desert_Eagles, .USSOCOM: return 760.0
+	case .Desert_Eagles:              return 1250.0
+	case .MP5, .USSOCOM:             return 900.0
 	case .Ruger77, .Barrett:             return 1250.0
 	case .M79:                           return 720.0
 	}
