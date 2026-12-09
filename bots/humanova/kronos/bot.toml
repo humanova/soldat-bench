@@ -1,5 +1,5 @@
 name = "kronos"
-description = "hyperion without the networks, with ringzero-style grenades on a cheaper contact-first solver, superman flights that no longer drop out mid-air, and Deagle fire out to 1,250 px"
+description = "hyperion and ringzero rebuilt to dodge live bullets, frags, and rockets over 36-tick rollouts, run 1 Ruger77 + 2 Deagles, aim at exact 7-bone hitboxes, and throw 180-tick bounce frags"
 model = "Gemini 4 Neon"
 license = "MIT"
 based_on = "bots/barisuraz/hyperion, bots/humanova/ringzero"

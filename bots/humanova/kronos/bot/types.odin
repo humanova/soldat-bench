@@ -1,15 +1,11 @@
 package bot
-
 import "sr:core/game"
 import res "sr:core/resources"
 import "sr:core/utils"
-
 Vec2 :: utils.Vec2
-
 TEAM_SLOTS        :: 3
 NAV_PLAN_MAX_LEN  :: 112
 NAV_MAX_CKPTS     :: 14
-
 FIELD_OWN_BASE_FLAGGER  :: i32(0)
 FIELD_OWN_BASE_NORMAL   :: i32(1)
 FIELD_ENEMY_BASE_NORMAL :: i32(2)
@@ -19,16 +15,14 @@ NAV_TOTAL_FIELDS        :: 5
 NAV_DYN_FIELDS          :: 2
 NAV_UNREACHABLE         :: f32(1e8)
 MAX_STANDOFF_SPOTS      :: 4
-MAX_HAZARDS             :: 32
-
+MAX_HAZARDS             :: 28
+HAZARD_TRACK_LEN        :: 36
 Bot_Rng :: struct {
 	state: u64,
 }
-
 rng_seed :: proc(r: ^Bot_Rng, seed: u64) {
 	r.state = seed if seed != 0 else 0x9E3779B97F4A7C15
 }
-
 rng_u64 :: proc(r: ^Bot_Rng) -> u64 {
 	r.state += 0x9E3779B97F4A7C15
 	z := r.state
@@ -36,20 +30,16 @@ rng_u64 :: proc(r: ^Bot_Rng) -> u64 {
 	z = (z ~ (z >> 27)) * 0x94D049BB133111EB
 	return z ~ (z >> 31)
 }
-
 rng_u32 :: proc(r: ^Bot_Rng) -> u32 {
 	return u32(rng_u64(r) >> 32)
 }
-
 rng_f32 :: proc(r: ^Bot_Rng) -> f32 {
 	return f32(rng_u32(r) >> 8) * (1.0 / f32(1 << 24))
 }
-
 rng_int :: proc(r: ^Bot_Rng, n: i32) -> i32 {
 	if n <= 1 do return 0
 	return i32(rng_u32(r) % u32(n))
 }
-
 Fast_State :: struct {
 	body:             game.Body,
 	buttons:          game.Buttons,
@@ -71,7 +61,6 @@ Fast_State :: struct {
 	gravity:          f32,
 	frozen:           bool,
 }
-
 Soldier_Plan :: struct {
 	btns:        [NAV_PLAN_MAX_LEN]game.Buttons,
 	aims:        [NAV_PLAN_MAX_LEN]Vec2,
@@ -88,13 +77,11 @@ Soldier_Plan :: struct {
 	last_pos:    Vec2,
 	stuck_ticks: i32,
 }
-
 Dyn_Field_Req :: struct {
 	active:        bool,
 	goal_pos:      Vec2,
 	carrying_flag: bool,
 }
-
 Map_Metrics :: struct {
 	width:              f32,
 	height:             f32,
@@ -106,13 +93,11 @@ Map_Metrics :: struct {
 	standoff_spots:     [MAX_STANDOFF_SPOTS]Vec2,
 	standoff_count:     i32,
 }
-
 Hazard_Kind :: enum u8 {
 	Frag_Grenade,
 	Rocket_M79,
 	Fast_Bullet,
 }
-
 Hazard :: struct {
 	kind:         Hazard_Kind,
 	owner:        game.Soldier_Id,
@@ -120,10 +105,11 @@ Hazard :: struct {
 	vel:          Vec2,
 	explode_pos:  Vec2,
 	ticks_left:   i32,
+	track_len:    i32,
+	pts:          [HAZARD_TRACK_LEN]Vec2,
 	blast_radius: f32,
 	peak_damage:  f32,
 }
-
 Enemy_Sight :: struct {
 	active:       bool,
 	slot:         game.Soldier_Id,
@@ -136,13 +122,11 @@ Enemy_Sight :: struct {
 	health:       f32,
 	danger_score: f32,
 }
-
 Threat_Map :: struct {
 	hazards:      [MAX_HAZARDS]Hazard,
 	hazard_count: i32,
 	enemies:      [game.MAX_PLAYERS]Enemy_Sight,
 }
-
 Role :: enum u8 {
 	Breaker,
 	Carrier,
@@ -151,13 +135,11 @@ Role :: enum u8 {
 	Retriever,
 	Escort,
 }
-
 Goal_Kind :: enum u8 {
 	Base_Field,
 	Dynamic_Field,
 	Hold_Point,
 }
-
 Tactical_Order :: struct {
 	role:            Role,
 	goal_kind:       Goal_Kind,
@@ -176,7 +158,6 @@ Tactical_Order :: struct {
 	step_budget:     i32,
 	hard_stop_fuel:  i64,
 }
-
 Position_Hint :: struct {
 	active:             bool,
 	nearest_enemy:      i32,
@@ -192,7 +173,6 @@ Position_Hint :: struct {
 	combat_aim_active:  bool,
 	combat_aim:         Vec2,
 }
-
 Move_Plan :: struct {
 	buttons:         game.Buttons,
 	aim_lock:        bool,
@@ -203,7 +183,6 @@ Move_Plan :: struct {
 	steps_spent:     i32,
 	expected_hurt:   f32,
 }
-
 Budget_State :: struct {
 	virtual_bank:    i64,
 	last_tick:       u32,
@@ -211,7 +190,6 @@ Budget_State :: struct {
 	tick_step_pool:  i32,
 	high_leverage:   bool,
 }
-
 Macro_State :: struct {
 	orders:              [game.MAX_PLAYERS]Tactical_Order,
 	prev_roles:          [game.MAX_PLAYERS]Role,
@@ -220,7 +198,6 @@ Macro_State :: struct {
 	standoff_ticks:      i32,
 	last_pass_tick:      u32,
 }
-
 Bots :: struct {
 	team:            res.Team,
 	mine:            [game.MAX_PLAYERS]bool,

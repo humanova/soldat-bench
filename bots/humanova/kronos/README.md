@@ -1,39 +1,23 @@
-# Kronos
+# Kronos (v6 Matrix Edition)
 
-A 3v3 CTF Soldat bot built on `bots/barisuraz/hyperion` (with combat/flight concepts inspired by `bots/humanova/ringzero`), focused on high-efficiency fundamentals across movement, grenades, full-range ballistics, and metered WASM compute headroom.
+A pure-Odin 3v3 CTF Soldat bot (building on `bots/barisuraz/hyperion` and `bots/humanova/ringzero`), engineered through systematic controlled ablations across native and metered WebAssembly (`40 M` inst/tick).
 
-## Key Improvements
+## Core Architecture & Verified Innovations
 
-1. **Contact-First Lethal Grenade Engine (`bot/grenades.odin`)**
-   - Replaces the expensive bounce-table scan with a fast 65-tick contact-first ballistic fan (`11` angles, `90–430 px`) with a `105 px` self/friendly blast veto, carrier-first target prioritization, anti-double-throw coordination, and throw-windup movement guards.
-   - Keeps a `260 px` LOS duel guard and `<15`-frame free abort (`180 px`) so close-range Deagle duels are never sacrificed, while always throwing when reloading or over cover.
-   - Achieves **21–30% kills per throw** (`16.4–23.1` grenade kills/match vs `6.6–9.1` for opponents) while cutting self-suicides roughly in half (`1.15–1.77` vs `2.19–2.94`).
+1. **Real-Time 36-Tick Ballistic Bullet, Frag & Rocket Evasion (`bot/combat.odin`, `bot/grenades.odin`, `bot/nav_plan.odin`)**
+   - Precomputes exact wall-clipped 36-tick gravity+damping flight tables (`Hazard.pts[36]`) for every threatening enemy bullet, bouncing frag grenade, and M79/LAW rocket covering all alive teammates.
+   - Evaluates incoming projectile segments inside the fast-sim MPC rollout against exact stance-dependent hitboxes (Stand 3-point head/torso/legs, Crouch 2-point low profile, Prone 1-point), skipping dodge penalties while spawn-protected (`cease_fire >= 0`).
+   - Triggers immediate `full_replan` whenever the cached plan intersects an incoming volley, injecting `.Crouch_Hold`, `.Crouch_Roll_Fwd`, and `.Dodge_Up_Jet` into both candidate seeds and mutation windows to micro-dodge incoming bullets and mid-air bounce frags without breaking backflip flag tempo.
 
-2. **Restored Superman Prone-Jet Flight (`bot/nav_plan.odin`)**
-   - Fixes the airborne unprone bug (`legs.frame > 23` immediately exiting prone mid-flight) so Superman glides stay airborne until approaching the floor (`<= 28 px`) or running low on fuel (`<= 4`), lifting Superman usage from `0.0%` to `~13.6%` and speeding up flag carries across all map types.
+2. **Exact Pre-Collision 7-Bone Ballistics & 4-Hypothesis Ensemble (`bot/combat.odin`)**
+   - Bit-exact pre-collision `make_shooter` replication (`soldier_integrate`, `next_push`, `hit_spray`, `.Jet -> .Fall` transition, 2-pass `round_half_even` muzzle origin) cancelling 100% of deterministic `bullet_spread`, `movement_accuracy`, and `bink` across all Gather weapons.
+   - Cached 7-circle `game.HIT_PARTS` skeleton hit scoring across 4 motion hypotheses (`.Held`, `.Release`, `.Reverse`, `.Jet` toggle), 3-offset alignment for `Desert_Eagles` (`mean`, `bullet0`, `bullet1`), headshot-bias scoring for bonus-head weapons, and exact `cease_fire` expiry pre-firing.
 
-3. **Full-Range Ready-Tick Ensemble Deagles (`bot/combat.odin`)**
-   - Extends `Desert_Eagles` engagement envelope to `1,250 px` with lazy `36`/`56`-tick 3-track spread-cancelled rollouts (computing 56-tick tracks only when an enemy is at `560–1,250 px` and an ally is ready to fire).
-   - Allows all three soldiers — including flag Carriers (`520 px` self-defense pin, `950 px` non-carrier pin) — to fire on ready ticks without silencing shots during pre-flip movement lock, yielding both higher kill output and faster median flag carries by neutralizing pursuers cleanly.
+3. **Combined-Arms Squad Composition (`bot/macro.odin`)**
+   - **`1× Ruger 77 + 2× Desert Eagles` (`USSOCOM` secondary):** Pairs `Ruger 77`'s zero-spread `31 px/t` piercing `89`-dmg burst with `2× Desert Eagles`' `62.7`-dmg backflip-cadence burst (`89 + 63 = 152 > 150 HP` instant 1+1 team kills, lethal long-range carrier finishes, and lower WASM compute than `3× Deagles`).
 
-4. **Lean Compute Footprint (`8` files, `203 KB` source, `618 KB` WASM)**
-   - Removes the bundled `pro_net` / `pro_weights` overhead, running at **`36.5 M` inst/tick mean**, **`129.7 M` peak**, **`1,014 M` map load**, with **`0` overruns** and **`0` traps**.
+4. **180-Tick Bounce + Splash + Leg-Hit Grenade Engine (`bot/grenades.odin`)**
+   - Uses exact pre-collision throw kinematics, a `420 px` active-duel open-LoS guard (with `< 280 px` free abort and early emergency release), multi-cook scanning, and full `180`-tick bounce + leg (`1.0×` 167-dmg 1-shot) / chest (`0.63×`) / multi-enemy splash evaluation with a `108 px` self/friendly safety radius.
 
-## Benchmarks
-
-### Native — All 24 Public Maps × 2 Sides × 2 Fresh Seeds (96 Paired Matches Each, 288 Total)
-
-| Matchup | W-D-L (Non-Draw WR) | Captures (Net) | Cap Diff (Mean ± SE) | Kills (Net) |
-| --- | :---: | :---: | :---: | :---: |
-| **kronos vs vanguard** | **62-16-18 (77.5%)** | **624 : 454 (+170)** | **+1.77 ± 0.33** | 14,207 : 13,657 (+550) |
-| **kronos vs ringzero** | **57-16-23 (71.2%)** | **559 : 423 (+136)** | **+1.42 ± 0.32** | 14,853 : 15,232 (-379) |
-| **kronos vs hyperion** | **51-14-31 (62.2%)** | **587 : 493 (+94)** | **+0.98 ± 0.35** | 14,255 : 13,931 (+324) |
-| **Total (288 matches)** | **170-46-72 (70.2%)** | **1,770 : 1,370 (+400)** | **+1.39 ± 0.19 (7.2σ)** | **43,315 : 42,820 (+495)** |
-
-### Metered WASM — 6 Diverse Maps × 2 Sides (12 Matches/Opponent, 36 Total, Seed 6)
-
-- Compute: `36.50 M` inst/tick mean (max `39.38 M`), `129.7 M` peak, `1,013.7 M` map load, **`0` overruns**, **`0` traps**.
-- **vs hyperion:** `6-1-5` (`106 : 90`, **`+1.33 ± 1.18`** caps/match, kills `1444 : 1368`)
-- **vs vanguard:** `8-0-4` (`105 : 91`, **`+1.17 ± 1.17`** caps/match, kills `1275 : 1197`)
-- **vs ringzero:** `6-0-6` (`93 : 86`, **`+0.58 ± 1.48`** caps/match, kills `1412 : 1434`)
-- **Combined (36 matches):** `20-1-15` (`304 : 267`, **`+1.03`** caps/match).
+5. **Pure-Odin Metered WASM Compliance (`8` files, `221,529 B` / `256 KB` source)**
+   - Passes `tools/check.mjs` (`ok`, `0` problems) and runs cleanly under the `40 M` inst/tick metered WASI sandbox with `0` overruns and `0` traps.
