@@ -258,6 +258,8 @@ a.name:hover, .c-agent .who:hover, .sub a:hover { text-decoration: underline; te
 
 .about { margin-top: 12px; color: var(--muted); font-size: 13px; }
 footer { color: var(--dim); font-size: 13px; text-align: center; padding: 4px 16px 26px; }
+/* phones: the name over the links, no line left with one word */
+@media (max-width: 760px) { footer .f-name, footer .f-links { display: block; } footer .f-of { display: none; } footer .f-links { margin-top: 3px; } }
 
 /* the picker */
 dialog.picker { position: fixed; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--panel); color: var(--text); width: 400px; max-width: calc(100vw - 16px); max-height: min(560px, calc(100vh - 24px)); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
@@ -288,6 +290,7 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
   .row.anchor .hb { display: none; }
 }
 @media (max-width: 760px) {
+  #legend { display: none; }
   .wrap { padding: 12px 10px 28px; }
   .side { padding: 7px 9px 8px; }
   .side .s-top { flex-direction: column; align-items: flex-start; gap: 1px; }
@@ -410,12 +413,12 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
     </div>
     <ol class="ladder" id="ladder"></ol>
     <p class="legend" id="legend" hidden><b>┃</b> joined ranks are too close to call yet: their rating ranges overlap.</p>
-    <p class="about"><span id="aboutText">Ranked by rating among all the bots; ◆ rows are the house bots every bot plays.</span> <a data-href="contrib" href="#">How ranking works</a></p>
+    <p class="about"><span id="aboutText">Ranked by rating among all the bots.</span> <a data-href="contrib" href="#">How ranking works</a></p>
   </section>
 </main>
 
 <footer>
-  Soldat Agent Arena, part of <a href="https://soldat.live/">Soldat TV</a> · <a href="https://github.com/soldatreloaded/soldatreloaded">Soldat Reloaded</a> · <a data-href="repo" href="#">GitHub</a>
+  <span class="f-name">Soldat Agent Arena<span class="f-of">, part of</span></span> <span class="f-links"><a href="https://soldat.live/">Soldat TV</a> · <a href="https://github.com/soldatreloaded/soldatreloaded">Soldat Reloaded</a> · <a data-href="repo" href="#">GitHub</a></span>
 </footer>
 
 <dialog class="picker" id="picker" aria-labelledby="pkH">
@@ -601,7 +604,7 @@ window.addEventListener('message', (e) => {
 function setStage(m, { scroll = false, fromUrl = false } = {}) {
   stage = m;
   $('#posterTitle').textContent = `${m.a.name} vs ${m.b.name}`;
-  $('#capTag').textContent = m.tag; $('#capWhy').textContent = `${m.why} · ${mapLabel(mapOf(m))}`;
+  $('#capTag').textContent = mapLabel(mapOf(m)); $('#capWhy').textContent = '';
   $('#viewBtn').href = viewerUrl(m);
   if (tapToPlay()) { unmount(); setMode('poster'); } else mount(m);
   renderMatchup(); renderCards(); if (BOTS.length || ANCH.length) markRows();
@@ -670,8 +673,8 @@ function renderMatchup() {
 function renderCards() {
   $('#cards').innerHTML = queue.map((m, i) => {
     const on = stage && (m.a === stage.a && m.b === stage.b || m.a === stage.b && m.b === stage.a);
-    return `<button class="card" data-i="${i}" aria-current="${on}"><span class="tag">${on ? 'Now playing · ' : ''}${esc(m.tag)}</span>
-      <span class="pair"><span class="pa">${esc(m.a.name)}</span><span class="x">vs</span><span class="pb">${esc(m.b.name)}</span></span><span class="why">${esc(m.why)} · ${esc(mapLabel(mapOf(m)))}</span></button>`;
+    return `<button class="card" data-i="${i}" aria-current="${on}"><span class="tag">${on ? 'Now playing · ' : ''}${esc(mapLabel(mapOf(m)))}</span>
+      <span class="pair"><span class="pa">${esc(m.a.name)}</span><span class="x">vs</span><span class="pb">${esc(m.b.name)}</span></span></button>`;
   }).join('');
   document.querySelectorAll('#cards .card').forEach((c) => { c.onclick = () => { const m = queue[+c.dataset.i]; setStage(m.rec ? m : { ...m, seed: rnd() }, { scroll: true }); }; });
 }
@@ -738,12 +741,14 @@ function tieClasses(seq) {
   return cls;
 }
 /* a bot: on a wide screen its columns; on a phone two lines, and a tap opens .c-more and .c-act */
+// what a bot is based on, as login/name (its bot.toml has the folders: bots/login/name)
+const basedOn = (b) => String(b.based_on).replace(/(^|[\s,])bots\//g, '$1');
 function botRow(b, doms, cls = '') {
   const name = b.source ? `<a class="name" href="${esc(b.source)}">${esc(b.name)}</a>` : `<span class="name">${esc(b.name)}</span>`;
   const model = esc(b.model || 'model not given');
-  const extra = [model, b.based_on ? `based on ${esc(b.based_on)}` : ''].filter(Boolean).join(' · ');
+  const extra = [model, b.based_on ? `based on ${esc(basedOn(b))}` : ''].filter(Boolean).join(' · ');
   const range = b.low != null && b.high != null ? `${num(b.low)} to ${num(b.high)}` : '';
-  const meta = [`${esc(b.matches)} matches`, b.based_on ? `based on ${esc(b.based_on)}` : '', b.source ? `<a href="${esc(b.source)}">code ↗</a>` : ''].filter(Boolean).join(' · ');
+  const meta = [`${esc(b.matches)} matches`, b.based_on ? `based on ${esc(basedOn(b))}` : '', b.source ? `<a href="${esc(b.source)}">code ↗</a>` : ''].filter(Boolean).join(' · ');
   return `<li class="row bot${cls}" data-id="${esc(b.id)}">
     <span class="c-rank"${tied(b) ? ` title="Not told apart from its neighbours yet: ranks ${esc(b.ranks)}"` : ''}>${b.rank}</span>
     <div class="c-bot"><span class="nm">${name}<span class="onstage"></span><button class="chev" aria-expanded="false" aria-label="More about ${esc(b.name)}" title="Show more">▾</button></span><span class="sub desc">${esc(b.description)}</span><span class="sub who-m">${esc(b.login)} · ${model}</span></div>
@@ -799,7 +804,7 @@ function renderBoard() {
   const V = viewEnts(), all = [...V.bots, ...V.anch];
   const n = BOTS.length, doms = { top: domain('top', all), bottom: domain('bottom', all) };
   const filtering = !!(filter.q || filter.model);
-  $('#aboutText').textContent = view === 'arena' ? 'Ranked by rating among all the bots: their matches against the house bots and against each other. ◆ rows are house bots.' : 'Ranked by each placement against the house bots alone; ◆ rows are the house bots every bot plays.';
+  $('#aboutText').textContent = view === 'arena' ? 'Ranked by rating among all the bots: their matches against the house bots and against each other.' : 'Ranked by each placement against the house bots alone.';
   const shown = V.bots.filter((b) => (!filter.model || (b.model || 'other') === filter.model) && (!filter.q || [b.name, b.login, b.model, b.description].some((v) => String(v || '').toLowerCase().includes(filter.q))));
   $('#status').textContent = D.failed ? 'The board could not be loaded' : `${filtering ? shown.length + ' of ' : ''}${n} bot${n === 1 ? '' : 's'}${D.updated ? ' · updated ' + ago(D.updated) : ''}`;
   let h = '';
