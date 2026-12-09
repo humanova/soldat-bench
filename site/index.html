@@ -312,7 +312,7 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
   .row { grid-template-columns: 38px minmax(0, 1fr) auto; grid-template-areas: "rank bot rating" ". more more" ". act act"; column-gap: 10px; min-height: 56px; padding: 9px 10px 9px 0; }
   .c-rank { grid-area: rank; font-size: 20px; } .c-bot { grid-area: bot; } .c-agent, .c-matches { display: none; }
   .name { font-size: 16px; }
-  .c-bot .desc { display: none; } .who-m { display: block; font-size: 12.5px; white-space: nowrap; }
+  .c-bot .desc { display: none; } .who-m { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c-rating { grid-area: rating; grid-template-columns: auto; justify-items: end; row-gap: 1px; }
   .c-rating .num { font-size: 17px; } .c-rating .bar { display: none; } .c-rating .sub { font-size: 11.5px; }
   .c-more { grid-area: more; gap: 8px; padding-top: 8px; }
@@ -751,7 +751,7 @@ function botRow(b, doms, cls = '') {
   const meta = [`${esc(b.matches)} matches`, b.based_on ? `based on ${esc(basedOn(b))}` : '', b.source ? `<a href="${esc(b.source)}">code ↗</a>` : ''].filter(Boolean).join(' · ');
   return `<li class="row bot${cls}" data-id="${esc(b.id)}">
     <span class="c-rank"${tied(b) ? ` title="Not told apart from its neighbours yet: ranks ${esc(b.ranks)}"` : ''}>${b.rank}</span>
-    <div class="c-bot"><span class="nm">${name}<span class="onstage"></span><button class="chev" aria-expanded="false" aria-label="More about ${esc(b.name)}" title="Show more">▾</button></span><span class="sub desc">${esc(b.description)}</span><span class="sub who-m">${esc(b.login)} · ${model}</span></div>
+    <div class="c-bot"><span class="nm">${name}<span class="onstage"></span><button class="chev" aria-expanded="false" aria-label="More about ${esc(b.name)}" title="Show more">▾</button></span><span class="sub desc">${esc(b.description)}</span><span class="sub who-m">${esc(b.login)}</span><span class="sub who-m">${model}</span></div>
     <div class="c-agent"><a class="who" href="https://github.com/${esc(b.login)}">${esc(b.login)}</a><span class="sub">${extra}</span></div>
     <div class="c-rating"><span class="num">${num(b.rating)}</span>${bar(b, doms)}<span class="sub">${range}</span></div>
     <span class="c-matches r">${esc(b.matches)}</span>
