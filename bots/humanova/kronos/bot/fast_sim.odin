@@ -1,22 +1,17 @@
 package bot
-
 import "core:math"
 import "sr:core/game"
 import res "sr:core/resources"
 import "sr:core/utils"
-
 @(private = "file")
 FAST_FINE_CELL :: f32(8.0)
-
 @(private = "file")
 FAST_FINE_INV :: f32(1.0 / 8.0)
-
 Fast_Anim_Info :: struct {
 	speed:       i16,
 	frame_count: i16,
 	loops:       bool,
 }
-
 Fast_Poly :: struct {
 	v0, v1, v2:                         Vec2,
 	n0, n1, n2:                         Vec2,
@@ -25,7 +20,6 @@ Fast_Poly :: struct {
 	bounciness:                         f32,
 	type:                               res.Polygon_Type,
 }
-
 Fast_Map :: struct {
 	built:            bool,
 	pm:               ^res.Poly_Map,
@@ -39,42 +33,26 @@ Fast_Map :: struct {
 	has_team_polys:   bool,
 	anims_meta:       [res.Animation_Id]Fast_Anim_Info,
 	fpolys:           []Fast_Poly,
-
-	// Fine 8x8 px grid covering [-bound - 32 .. +bound + 32]
 	g_min_x, g_min_y: f32,
 	g_cols, g_rows:   i32,
-
-	// Point-query bins (ordered identically to sector_polygons)
 	pt_off:           [2][]u32,
 	pt_polys:         [2][]u16,
-
-	// Radius-3 / Vertex-3 bins (expanded by r_pad >= 3.05 px)
 	rad_off:          [2][]u32,
 	rad_polys:        [2][]u16,
-
-	// Bullet-stopping zero-length ray bins
 	ray_off:          []u32,
 	ray_polys:        []u16,
-
-	// 2-tier per-8x8-cell air_safe mask:
-	// 1 => empty rad_off in dx in -2..=2, dy in -3..=2 (safe for |vx|,|vy| <= 8.0)
-	// 2 => empty rad_off in dx in -3..=3, dy in -4..=3 (safe for |vx|,|vy| <= 11.5)
 	air_safe:         [2][]u8,
 }
-
 fast_sim_can_use :: #force_inline proc(s: ^game.Soldier) -> bool {
 	return !s.carrying.parachuting
 }
-
 fast_enemy_can_use :: proc(b: ^Bots, s: ^game.Soldier) -> bool {
 	return b.nav.fast_map.built && !s.carrying.parachuting && !b.nav.fast_map.has_team_polys
 }
-
 fast_enemy_step :: proc(b: ^Bots, g: ^game.Game, fs: ^Fast_State, cmd_buttons: game.Buttons, cmd_aim: Vec2) {
 	_ = g
 	fast_sim_step(&b.nav.fast_map, fs, cmd_buttons, cmd_aim)
 }
-
 fast_map_free :: proc(fm: ^Fast_Map) {
 	if fm.fpolys != nil do delete(fm.fpolys)
 	for c in 0 ..< 2 {
@@ -88,7 +66,6 @@ fast_map_free :: proc(fm: ^Fast_Map) {
 	if fm.ray_polys != nil do delete(fm.ray_polys)
 	fm^ = {}
 }
-
 @(private = "file")
 stops_default_bullet_ray :: proc(type: res.Polygon_Type) -> bool {
 	#partial switch type {
@@ -100,7 +77,6 @@ stops_default_bullet_ray :: proc(type: res.Polygon_Type) -> bool {
 	}
 	return true
 }
-
 @(private = "file")
 fast_pt_seg_d2 :: proc(p, a, b: Vec2) -> f32 {
 	ab := b - a
@@ -114,13 +90,11 @@ fast_pt_seg_d2 :: proc(p, a, b: Vec2) -> f32 {
 	dy := p.y - (a.y + ab.y * t)
 	return dx * dx + dy * dy
 }
-
 @(private = "file")
 fast_pt_fpoly_d2 :: proc(p: Vec2, fp: ^Fast_Poly) -> f32 {
 	if fast_pt_in_fpoly(p, fp) do return 0.0
 	return min(fast_pt_seg_d2(p, fp.v0, fp.v1), min(fast_pt_seg_d2(p, fp.v1, fp.v2), fast_pt_seg_d2(p, fp.v2, fp.v0)))
 }
-
 @(private = "file")
 fast_collides_type :: proc(type: res.Polygon_Type, team: res.Team, carry: bool) -> bool {
 	if type == .Only_Flaggers do return carry
@@ -128,17 +102,14 @@ fast_collides_type :: proc(type: res.Polygon_Type, team: res.Team, carry: bool) 
 	if type == .Doesnt || type == .Only_Bullets do return false
 	return res.object_collides(type, team)
 }
-
 fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations, team: res.Team) {
 	fast_map_free(fm)
-
 	fm.pm = pm
 	fm.sector_size_inv = 1.0 / f32(pm.sector_size)
 	fm.sector_reach = int(pm.sector_reach)
 	fm.inner_bound = (f32(pm.sector_reach) - 0.501) * f32(pm.sector_size)
 	fm.bound = f32(pm.sector_reach * pm.sector_size - 50)
 	fm.jet_fuel = pm.jet_fuel
-
 	for id in res.Animation_Id {
 		a := &anims[id]
 		fm.anims_meta[id] = {
@@ -147,7 +118,6 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 			loops       = a.loops,
 		}
 	}
-
 	np := len(pm.polygons)
 	fm.fpolys = make([]Fast_Poly, np)
 	for &p, i in pm.polygons {
@@ -178,7 +148,6 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 			type = p.type,
 		}
 	}
-
 	ext := fm.bound + 32.0
 	fm.g_min_x = -ext
 	fm.g_min_y = -ext
@@ -187,13 +156,11 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 	fm.g_cols = cols
 	fm.g_rows = rows
 	ncells := int(cols * rows)
-
 	seen := make([]i32, np)
 	defer delete(seen)
 	for i in 0 ..< np do seen[i] = -1
 	stamp: i32 = 0
 	reach := fm.sector_reach
-
 	variants := 2 if fm.has_flag_polys else 1
 	tmp_list: [128]u16
 	for c in 0 ..< variants {
@@ -201,7 +168,6 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 		fm.pt_off[c] = make([]u32, ncells + 1)
 		fm.rad_off[c] = make([]u32, ncells + 1)
 		pt_total, rad_total: u32
-
 		for pass in 0 ..< 2 {
 			if pass == 1 {
 				fm.pt_off[c][ncells] = pt_total
@@ -271,8 +237,6 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 				}
 			}
 		}
-
-		// Pass 3: 2-tier air_safe[c] (1 = |v|<=8.0, 2 = |v|<=11.5)
 		fm.air_safe[c] = make([]u8, ncells)
 		for gy in i32(3) ..< rows - 2 {
 			for gx in i32(2) ..< cols - 2 {
@@ -329,7 +293,6 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 		fm.rad_polys[1] = fm.rad_polys[0]
 		fm.air_safe[1] = fm.air_safe[0]
 	}
-
 	fm.ray_off = make([]u32, ncells + 1)
 	rtot: u32
 	for pass in 0 ..< 2 {
@@ -365,10 +328,8 @@ fast_map_build :: proc(fm: ^Fast_Map, pm: ^res.Poly_Map, anims: ^res.Animations,
 			}
 		}
 	}
-
 	fm.built = true
 }
-
 fast_state_load :: proc(fs: ^Fast_State, w: ^game.World, id: game.Soldier_Id) {
 	s := &w.soldiers[id]
 	carry := s.carrying.held != nil
@@ -398,7 +359,6 @@ fast_state_load :: proc(fs: ^Fast_State, w: ^game.World, id: game.Soldier_Id) {
 		frozen           = w.rules.frozen,
 	}
 }
-
 @(private = "file")
 fast_round_even :: #force_inline proc(x: f32) -> int {
 	w := math.floor(x)
@@ -408,7 +368,6 @@ fast_round_even :: #force_inline proc(x: f32) -> int {
 	if f < 0.5 do return i
 	return i if (i & 1) == 0 else i + 1
 }
-
 @(private = "file")
 fast_pt_in_fpoly :: #force_inline proc(p: Vec2, fp: ^Fast_Poly) -> bool {
 	a, b, c := fp.v0, fp.v1, fp.v2
@@ -419,7 +378,6 @@ fast_pt_in_fpoly :: #force_inline proc(p: Vec2, fp: ^Fast_Poly) -> bool {
 	side_bc := (c.x - b.x) * (p.y - b.y) - (c.y - b.y) * (p.x - b.x) > 0
 	return side_bc == side_ab
 }
-
 @(private = "file")
 fast_pt_in_fpoly_edges :: #force_inline proc(p: Vec2, fp: ^Fast_Poly) -> bool {
 	if fp.n0.x * (p.x - fp.v0.x) + fp.n0.y * (p.y - fp.v0.y) < 0 do return false
@@ -427,7 +385,6 @@ fast_pt_in_fpoly_edges :: #force_inline proc(p: Vec2, fp: ^Fast_Poly) -> bool {
 	if fp.n2.x * (p.x - fp.v2.x) + fp.n2.y * (p.y - fp.v2.y) < 0 do return false
 	return true
 }
-
 @(private = "file")
 fast_legs_switch :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info, legs: ^res.Animation_State, id: res.Animation_Id, frame: i32 = 1) #no_bounds_check {
 	if legs.id == .Prone || legs.id == .Prone_Move do return
@@ -435,19 +392,16 @@ fast_legs_switch :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info, 
 		legs^ = {id = id, frame = frame, speed = i32(meta[id].speed)}
 	}
 }
-
 @(private = "file")
 fast_anim_switch :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info, st: ^res.Animation_State, id: res.Animation_Id, frame: i32 = 1) #no_bounds_check {
 	if st.id != id {
 		st^ = {id = id, frame = frame, speed = i32(meta[id].speed)}
 	}
 }
-
 @(private = "file")
 fast_anim_start :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info, st: ^res.Animation_State, id: res.Animation_Id, frame: i32 = 1) #no_bounds_check {
 	st^ = {id = id, frame = frame, speed = i32(meta[id].speed)}
 }
-
 @(private = "file")
 fast_anim_advance :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info, st: ^res.Animation_State) #no_bounds_check {
 	st.count += 1
@@ -460,7 +414,6 @@ fast_anim_advance :: #force_inline proc(meta: ^[res.Animation_Id]Fast_Anim_Info,
 		st.frame = 1 if info.loops else fc
 	}
 }
-
 @(private = "file")
 fast_point_stops_ray :: #force_inline proc(fm: ^Fast_Map, p: Vec2) -> bool #no_bounds_check {
 	gx := i32(math.floor((p.x - fm.g_min_x) * FAST_FINE_INV))
@@ -483,7 +436,6 @@ fast_point_stops_ray :: #force_inline proc(fm: ^Fast_Map, p: Vec2) -> bool #no_b
 	}
 	return false
 }
-
 @(private = "file")
 fast_touch_polygon :: proc(fs: ^Fast_State, type: res.Polygon_Type) {
 	#partial switch type {
@@ -523,7 +475,6 @@ fast_touch_polygon :: proc(fs: ^Fast_State, type: res.Polygon_Type) {
 		}
 	}
 }
-
 @(private = "file")
 fast_ground_friction :: #force_inline proc(fs: ^Fast_State, ptype: res.Polygon_Type, normal: Vec2) {
 	body := &fs.body
@@ -561,7 +512,6 @@ fast_ground_friction :: #force_inline proc(fs: ^Fast_State, ptype: res.Polygon_T
 		body.velocity *= game.SURFACE_COEFFICIENT
 	}
 }
-
 @(private = "file")
 fast_check_point :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2, is_feet: bool) -> bool #no_bounds_check {
 	body := &fs.body
@@ -574,13 +524,11 @@ fast_check_point :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2,
 	k0 := fm.pt_off[c][cell]
 	k1 := fm.pt_off[c][cell + 1]
 	if k0 == k1 && !(fm.has_background && body.background.in_transition) do return false
-
 	if abs(pos.x) >= fm.inner_bound || abs(pos.y) >= fm.inner_bound {
 		sx := fast_round_even(pos.x * fm.sector_size_inv)
 		sy := fast_round_even(pos.y * fm.sector_size_inv)
 		if sx <= -fm.sector_reach || sx >= fm.sector_reach || sy <= -fm.sector_reach || sy >= fm.sector_reach do return false
 	}
-
 	if fm.has_background && body.background.in_transition {
 		if len(res.polygons_near(fm.pm, pos)) == 0 do return false
 		game.background_test_big_polygon(fm.pm, &body.background, pos)
@@ -591,14 +539,11 @@ fast_check_point :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2,
 		if pos.x < fp.min_x || pos.x > fp.max_x || pos.y < fp.min_y || pos.y > fp.max_y do continue
 		if !fast_pt_in_fpoly(pos, fp) do continue
 		if fm.has_background && game.background_test(fm.pm, &body.background, int(index)) do continue
-
 		if fp.type >= .Deadly do fast_touch_polygon(fs, fp.type)
-
 		normal, distance, _ := res.closest_edge(&fm.pm.polygons[index], pos)
 		push := normal * distance
 		speed := utils.length(body.velocity)
 		if utils.length(push) > speed do push = utils.normalize(push) * speed
-
 		if is_feet || body.velocity.y < 0 || body.velocity.x > game.SLIDE_LIMIT || body.velocity.x < -game.SLIDE_LIMIT {
 			body.old_pos = body.pos
 			body.pos -= push
@@ -612,7 +557,6 @@ fast_check_point :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2,
 	}
 	return false
 }
-
 @(private = "file")
 fast_check_radius :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2, has_collided: bool) -> bool #no_bounds_check {
 	body := &fs.body
@@ -643,11 +587,9 @@ fast_check_radius :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2
 		}
 		if all_empty do return false
 	}
-
 	steps := int(utils.length(vel))
 	if steps == 0 do steps = 1
 	step := vel * (1.0 / f32(steps))
-
 	last_cell := i32(-1)
 	k0, k1: u32 = 0, 0
 	for _ in 0 ..< steps {
@@ -676,7 +618,6 @@ fast_check_radius :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2
 				if !fast_pt_in_fpoly_edges(probe, fp) do continue
 				if fm.has_background && game.background_test(fm.pm, &body.background, int(index)) do continue
 				if !has_collided && fp.type >= .Deadly do fast_touch_polygon(fs, fp.type)
-
 				polygon := &fm.pm.polygons[index]
 				normal, _, edge := res.closest_edge(polygon, pos)
 				distance := utils.point_line_distance(polygon.vertices[edge], polygon.vertices[(edge + 1) % 3], probe)
@@ -688,7 +629,6 @@ fast_check_radius :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, at: Vec2
 	}
 	return false
 }
-
 @(private = "file")
 fast_check_vertices :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, pos: Vec2, has_collided: bool) -> bool #no_bounds_check {
 	gx := i32(math.floor((pos.x - fm.g_min_x) * FAST_FINE_INV))
@@ -720,12 +660,9 @@ fast_check_vertices :: #force_inline proc(fm: ^Fast_Map, fs: ^Fast_State, pos: V
 	}
 	return false
 }
-
 fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons, cmd_aim: Vec2) #no_bounds_check {
 	body := &fs.body
 	meta := &fm.anims_meta
-
-	// 1. soldier_integrate
 	body.forces.y += fs.gravity
 	prev := body.pos
 	body.velocity += body.forces
@@ -733,24 +670,18 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 	body.velocity *= game.SOLDIER_DAMPING
 	body.old_pos = prev
 	body.forces = {}
-
 	if body.next_push.x != 0 || body.next_push.y != 0 {
 		body.velocity += body.next_push
 		body.next_push = {}
 	}
-
-	// 2. controls
 	fs.buttons = {} if fs.frozen else cmd_buttons
 	if fs.buttons != {} do body.spawn_still = false
 	fs.aim = {
 		f32(fast_round_even(cmd_aim.x + body.velocity.x)),
 		f32(fast_round_even(cmd_aim.y + body.velocity.y)),
 	}
-
-	// 3. soldier_control
 	if fs.legs.speed < 1 do fs.legs.speed = 1
 	if fs.body_anim.speed < 1 do fs.body_anim.speed = 1
-
 	pressed_lr := false
 	if .Left in fs.buttons && .Right in fs.buttons {
 		pressed_lr = true
@@ -769,7 +700,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 	in_down := .Crouch in fs.buttons
 	in_jet := .Jet in fs.buttons
 	in_prone := .Prone in fs.buttons
-
 	dir := body.direction
 	against_sj := fs.legs.id == .Jump_Side && ((dir == -1 && in_right) || (dir == 1 && in_left) || pressed_lr)
 	if in_jet && (against_sj || (fs.legs.id == .Roll_Back && in_up)) {
@@ -790,7 +720,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 		body.jet_fuel -= 1
 		if body.jet_fuel == 1 do body.jet_fuel = 0
 	}
-
 	if in_prone || fs.stance == .Prone || fs.legs.id == .Get_Up || fs.legs.id == .Prone || fs.legs.id == .Prone_Move {
 		busy := fs.body_anim.id == .Reload || fs.body_anim.id == .Change || fs.body_anim.id == .Throw_Weapon
 		if in_prone && fs.legs.id != .Get_Up && fs.legs.id != .Prone && fs.legs.id != .Prone_Move {
@@ -828,7 +757,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 			if !busy do fast_anim_switch(meta, &fs.body_anim, .Stand)
 		}
 	}
-
 	if fs.legs.speed > 1 {
 		#partial switch fs.legs.id {
 		case .Jump, .Jump_Side, .Roll, .Roll_Back, .Prone, .Run, .Run_Back:
@@ -838,7 +766,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 			body.velocity /= f32(fs.legs.speed)
 		}
 	}
-
 	frozen_pose := false
 	#partial switch fs.body_anim.id {
 	case .Take_Off, .Piss, .Mercy, .Mercy2, .Victory, .Own, .Breakdown, .Dab, .Yeah:
@@ -939,12 +866,10 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 			fast_legs_switch(meta, &fs.legs, .Stand if body.on_ground else .Fall)
 		}
 	}
-
 	if fs.legs.id == .Roll && fs.body_anim.id != .Roll do fast_anim_switch(meta, &fs.body_anim, .Roll)
 	if fs.body_anim.id == .Roll && fs.legs.id != .Roll do fast_legs_switch(meta, &fs.legs, .Roll)
 	if fs.legs.id == .Roll_Back && fs.body_anim.id != .Roll_Back do fast_anim_switch(meta, &fs.body_anim, .Roll_Back)
 	if fs.body_anim.id == .Roll_Back && fs.legs.id != .Roll_Back do fast_legs_switch(meta, &fs.legs, .Roll_Back)
-
 	rolling := fs.body_anim.id == .Roll || fs.body_anim.id == .Roll_Back
 	if rolling && fs.legs.frame != fs.body_anim.frame {
 		if fs.legs.frame > fs.body_anim.frame {
@@ -971,7 +896,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 		}
 		fast_anim_switch(meta, &fs.body_anim, .Stand)
 	}
-
 	if fs.body_anim.frame == i32(meta[fs.body_anim.id].frame_count) && fs.body_anim.id != .Prone {
 		fast_anim_switch(meta, &fs.body_anim, .Stand)
 	}
@@ -983,21 +907,15 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 	case:
 		fs.stance = .Stand
 	}
-
-	// 4. direction & animation_advance
 	body.direction = 1 if fs.aim.x >= body.pos.x else -1
 	fast_anim_advance(meta, &fs.body_anim)
 	fast_anim_advance(meta, &fs.legs)
-
-	// 5. out of bounds check
 	if abs(body.pos.x) > fm.bound || abs(body.pos.y) > fm.bound {
 		if fs.cease_fire > -1 do fs.cease_fire -= 1
 		fs.lost = true
 		fs.tick += 1
 		return
 	}
-
-	// 6. soldier_collide (with 2-tier 8x8 air_safe fast-path)
 	c := 1 if fs.carrying_flag else 0
 	gx := i32(math.floor((body.pos.x - fm.g_min_x) * FAST_FINE_INV))
 	gy := i32(math.floor((body.pos.y - fm.g_min_y) * FAST_FINE_INV))
@@ -1011,7 +929,6 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 			}
 		}
 	}
-
 	if open_air {
 		body.on_ground = false
 		body.on_ground_for_law = false
@@ -1024,10 +941,8 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 	} else {
 		body.on_ground = false
 		if fm.has_background do game.background_test_prepare(&body.background)
-
 		fast_check_point(fm, fs, body.pos + {-3.5, -12}, false)
 		fast_check_point(fm, fs, body.pos + {3.5, -12}, false)
-
 		body_y, arm_s: f32
 		if in_left != in_right {
 			if in_left != (body.direction == 1) {
@@ -1038,25 +953,18 @@ fast_sim_step :: proc(fm: ^Fast_Map, fs: ^Fast_State, cmd_buttons: game.Buttons,
 		}
 		if body_y == 0 && fast_point_stops_ray(fm, body.pos + {2, 1.9}) do body_y = 0.25
 		if arm_s == 0 && fast_point_stops_ray(fm, body.pos + {-2, 1.9}) do arm_s = 0.25
-
 		body.on_ground =
 			fast_check_point(fm, fs, body.pos + {2, 2 - body_y}, true) ||
 			fast_check_point(fm, fs, body.pos + {-2, 2 - arm_s}, true)
-
 		body.on_ground_for_law = fast_check_radius(fm, fs, body.pos + {0, -1}, body.on_ground)
 		corners := fast_check_vertices(fm, fs, body.pos, body.on_ground || body.on_ground_for_law)
 		body.on_ground = corners || body.on_ground
-
 		if body.on_ground == body.on_ground_last do body.on_ground_permanent = body.on_ground
 		body.on_ground_last = body.on_ground
-
 		if fm.has_background do game.background_test_reset(&body.background)
 	}
-
 	body.velocity.x = clamp(body.velocity.x, -game.MAX_VELOCITY, game.MAX_VELOCITY)
 	body.velocity.y = clamp(body.velocity.y, -game.MAX_VELOCITY, game.MAX_VELOCITY)
-
-	// 7. jet fuel refill + cease_fire + tick
 	if body.jet_fuel < fm.jet_fuel && !in_jet {
 		if body.on_ground || (fs.tick & 1) == 0 do body.jet_fuel += 1
 	}

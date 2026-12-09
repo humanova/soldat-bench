@@ -9,6 +9,7 @@ K_BLOCKER :: #config(K_BLOCKER, 1)
 K_ESCORT  :: #config(K_ESCORT, 1)
 K_KITS    :: #config(K_KITS, 1)
 K_RELAY   :: #config(K_RELAY, 1)
+K_LOADOUT :: #config(K_LOADOUT, 16)
 
 macro_new_round :: proc(b: ^Bots, g: ^game.Game) {
 	_ = g
@@ -22,10 +23,12 @@ macro_new_round :: proc(b: ^Bots, g: ^game.Game) {
 }
 
 macro_loadout :: proc(b: ^Bots, g: ^game.Game, slot: game.Soldier_Id) -> game.Loadout {
-	_ = b
-	_ = slot
 	w := &g.world
-	prim := [4]res.Weapon{.Desert_Eagles, .MP5, .AK74, .Steyr_AUG}
+	sidx := b.macro.slot_index[slot]
+	want_p: res.Weapon = .Desert_Eagles
+	if K_LOADOUT == 16 && sidx == 0 do want_p = .Ruger77
+	else if K_LOADOUT == 20 && sidx < 2 do want_p = .Ruger77
+	prim := [5]res.Weapon{want_p, .Desert_Eagles, .MP5, .AK74, .Steyr_AUG}
 	sec := [3]res.Weapon{.USSOCOM, .LAW, .Knife}
 	return {primary = pick_allowed_weapon(w, prim[:], .Desert_Eagles), secondary = pick_allowed_weapon(w, sec[:], .USSOCOM)}
 }
