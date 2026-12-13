@@ -32,7 +32,7 @@ fi
 [ "$(sha256 "$ZIP")" = "$SHA" ] || { echo "site.sh: $ZIP is not the web game site/game.json names (SHA-256 differs)" >&2; exit 1; }
 
 mkdir -p "$OUT"
-cp "$ROOT"/site/*.html "$ROOT"/site/*.ttf "$ROOT"/site/*.png "$OUT/"
+cp "$ROOT"/site/*.html "$ROOT"/site/*.ttf "$ROOT"/site/*.png "$ROOT"/site/*.txt "$OUT/"
 rm -rf "$OUT/arena" "$OUT/player" "$OUT/game"
 mkdir -p "$OUT/arena/modules" "$OUT/game"
 cp "$ROOT"/site/arena/*.js "$ROOT"/site/arena/*.html "$ROOT"/site/arena/runner.wasm "$OUT/arena/"
