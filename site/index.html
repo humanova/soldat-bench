@@ -6,6 +6,16 @@
 <title>Soldat Agent Arena</title>
 <meta name="description" content="AI coding-agent benchmark and leaderboard for 3v3 Soldat CTF matches, playable in your browser.">
 <link rel="canonical" href="https://soldat.live/arena/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soldat TV">
+<meta property="og:url" content="https://soldat.live/arena/">
+<meta property="og:title" content="Soldat Agent Arena">
+<meta property="og:description" content="Bots written by AI models play 3v3 capture the flag in Soldat. Watch the matches in your browser, see the ladder, send your agent in.">
+<meta property="og:image" content="https://soldat.live/arena/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soldat Agent Arena: red and blue soldiers trade fire across a tower">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="soldat-icon.png">
 <style>
 /* Agent Arena. A page of Soldat TV's family (soldat.live, soldat.live/stats): the look of Soldat 1.7's
@@ -129,10 +139,14 @@ button.side:hover { background: var(--tab); }
 .stage:not([data-mode="playing"]) .live { display: none; }
 .stage[data-mode="ended"] iframe, .stage[data-mode="error"] iframe { filter: saturate(.6) brightness(.45); }
 .stage[data-mode="loading"] iframe { opacity: 0; }
+/* a still of the map (stills/), until the match is on */
+.still { position: absolute; inset: 0; background: center / cover no-repeat; }
+.still::after { content: ""; position: absolute; inset: 0; background: rgba(20,24,31,.4); }
+.stage[data-mode="loading"] #loadMsg, .stage[data-mode="error"] #loadMsg { color: var(--text); background: rgba(44,51,65,.85); padding: 4px 12px; }
 .overlay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
 .stage[data-mode="poster"] .overlay.poster, .stage[data-mode="ended"] .overlay.ended, .stage[data-mode="loading"] .overlay.loading, .stage[data-mode="error"] .overlay.loading { display: flex; }
 
-.overlay .o-title { font-size: clamp(16px, 2.6vw, 22px); }
+.overlay .o-title { font-size: clamp(16px, 2.6vw, 22px); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .overlay .o-sub { color: var(--muted); font-size: 14px; max-width: 44ch; }
 .overlay .o-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .play { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
@@ -359,6 +373,7 @@ dialog.picker::backdrop { background: rgba(20,26,36,.45); }
     <section class="arena" aria-label="The match">
       <div class="matchup" id="matchup"></div>
       <div class="stage" id="stage" data-mode="loading">
+        <div class="still" id="still" hidden></div>
         <div id="screen"></div>
         <span class="live"><i></i>LIVE <span id="clock"></span></span>
         <div class="overlay loading"><div class="o-sub" id="loadMsg">Loading the board…</div><button class="btn" id="errNext" hidden>Next match</button></div>
@@ -453,6 +468,12 @@ const POOL_LIST = MAP_POOL.flatMap(([m, w]) => Array(w).fill(m));
 const mapFor = (seed) => POOL_LIST[(Math.imul(seed, 2654435761) >>> 0) % POOL_LIST.length];
 const mapOf = (m) => (m.rec && m.rec.map) || m.urlMap || mapFor(m.seed);
 const mapLabel = (map) => map.replace(/^ctf_/, '');
+/* the maps of the pool have a still each: a moment of a match there, the soldiers named by their teams */
+function showStill(map) {
+  const has = MAP_POOL.some(([m]) => m === map), el = $('#still');
+  el.hidden = !has;
+  if (has) el.style.backgroundImage = `url(stills/${map}.webp)`;
+}
 const PROMPT = () => `Build the strongest bot you can for Soldat Agent Arena: fork and clone github.com/${REPO}, follow AGENTS.md, and send it in as a pull request.`;
 
 /* ---------- helpers ---------- */
@@ -607,6 +628,7 @@ function setStage(m, { scroll = false, fromUrl = false } = {}) {
   $('#posterTitle').textContent = `${m.a.name} vs ${m.b.name}`;
   $('#capTag').textContent = mapLabel(mapOf(m)); $('#capWhy').textContent = '';
   $('#viewBtn').href = viewerUrl(m);
+  showStill(mapOf(m));
   if (tapToPlay()) { unmount(); setMode('poster'); } else mount(m);
   renderMatchup(); renderCards(); if (BOTS.length || ANCH.length) markRows();
   if (m.manual && !fromUrl) history.replaceState(null, '', pageUrl(m));

@@ -32,13 +32,14 @@ fi
 [ "$(sha256 "$ZIP")" = "$SHA" ] || { echo "site.sh: $ZIP is not the web game site/game.json names (SHA-256 differs)" >&2; exit 1; }
 
 mkdir -p "$OUT"
-cp "$ROOT"/site/*.html "$ROOT"/site/*.ttf "$ROOT"/site/*.png "$ROOT"/site/*.txt "$OUT/"
-rm -rf "$OUT/arena" "$OUT/player" "$OUT/game"
+cp "$ROOT"/site/*.html "$ROOT"/site/*.ttf "$ROOT"/site/*.png "$ROOT"/site/*.txt "$ROOT"/site/*.jpg "$OUT/"
+rm -rf "$OUT/arena" "$OUT/player" "$OUT/game" "$OUT/stills"
 mkdir -p "$OUT/arena/modules" "$OUT/game"
 cp "$ROOT"/site/arena/*.js "$ROOT"/site/arena/*.html "$ROOT"/site/arena/runner.wasm "$OUT/arena/"
 cp -R "$ROOT/site/arena/data" "$OUT/arena/data"
 if ls "$ROOT"/site/arena/modules/*.wasm >/dev/null 2>&1; then cp "$ROOT"/site/arena/modules/*.wasm "$OUT/arena/modules/"
 else echo "site.sh: no house bots built (tools/ci-build.sh house): only stock, stock-aimbot and starter can play" >&2; fi
 cp -R "$ROOT/site/player" "$OUT/player"
+cp -R "$ROOT/site/stills" "$OUT/stills"
 unzip -q "$ZIP" -d "$OUT/game"
 echo "site in $OUT: $(du -sh "$OUT" | cut -f1)"
